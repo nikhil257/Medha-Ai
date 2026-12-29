@@ -1,0 +1,164 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+
+const steps = [
+  { icon: 'one', color: '#38a5fe', title: 'Deploy On Your Terms', text: 'Choose or fine-tune models, ground them in your company knowledge and test every change on real cases before it ships.', chips: ['Models', 'Knowledge', 'Fine-tuning', 'Evals'] },
+  { icon: 'two', color: '#fecca9', title: 'Build On What You Know', text: 'Managed cloud, your VPC, on-premises or air-gapped. The same controls everywhere, with zero data egress.', chips: ['GPU clusters', 'Inference', 'Residence'] },
+  { icon: 'three', color: '#c1a6ff', title: 'Orchestrate The Work', text: 'Agents and workflows run across every team, use your tools, follow your policies and ask a person before anything sensitive.', chips: ['Cloud', 'Air-gapped', 'On-prem', 'VPC'] },
+];
+const img = (name: string) => `/images/platform/${name}`;
+---
+
+<section class="bg-white pt-14 large:pt-20">
+  <Container class="flex flex-col items-center gap-4 text-center">
+    <Eyebrow class="uppercase">The Platform</Eyebrow>
+    <h2 fd-animate="fade-up" class="heading-h3 max-w-[33.625rem]">A Complete AI Stack, Built To Work As One</h2>
+    <p fd-animate="fade-up" class="max-w-[38.5rem] text-muted">
+      Build with your own models and knowledge, deploy in any environment and orchestrate agents across every team. One stack, one set of controls.
+    </p>
+  </Container>
+
+  <Container class="mt-10">
+    <ol class="steps">
+      {steps.map((step, i) => (
+        <>
+          {i > 0 && <li class:list={['line', `line-${i}`]} data-line aria-hidden="true"></li>}
+          <li class="step" data-step>
+            <span class="num" style={`background:${step.color}`}><img src={img(`${step.icon}.svg`)} alt="" width="24" height="24" /></span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <ul class="chips">{step.chips.map((chip) => <li>{chip}</li>)}</ul>
+          </li>
+        </>
+      ))}
+    </ol>
+  </Container>
+
+  <div class="scene">
+    <div class="stage">
+      <div class="band" aria-hidden="true"></div>
+      <img class="portrait" src={img('portrait.webp')} alt="A woman wearing AI glasses" width="1024" height="1280" loading="lazy" />
+      <div class="fade" aria-hidden="true"></div>
+
+      <div class="cards">
+        <div class="card-ui agent">
+          <div class="agent-head">
+            <span class="avatar"><img src={img('agent.webp')} alt="" width="48" height="48" loading="lazy" /></span>
+            <div class="agent-text">
+              <p class="agent-name"><b>Medha Agent</b><span class="online"><i></i>Online</span></p>
+              <p class="agent-meta"><span>Ops-assistant</span><span>Private cloud</span></p>
+            </div>
+          </div>
+          <ul class="teams"><li>Support</li><li>Finance</li><li>IT</li><li>HR</li></ul>
+        </div>
+
+        <p class="pill lock"><img src={img('lock.svg')} alt="" width="18" height="18" />Only Sees What You Can Access</p>
+        <p class="pill audit"><img src={img('audit.svg')} alt="" width="18" height="18" />Every Step Audited</p>
+
+        <div class="card-ui onboard">
+          <p class="onboard-title"><span class="online"><i></i></span>Onboarding New Hire</p>
+          <ul>
+            <li class="done"><img src={img('check.svg')} alt="Done:" />Read the ticket and order history</li>
+            <li class="done"><img src={img('check.svg')} alt="Done:" />Ordered a laptop in ServiceNow</li>
+            <li><img class="spin" src={img('progress.svg')} alt="In progress:" />Sent a welcome note in Teams</li>
+          </ul>
+          <div class="bar" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const list = document.querySelector<HTMLElement>('.steps');
+  if (list && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // One by one: step, its connecting line draws, next step.
+    const timeline = gsap.timeline({ scrollTrigger: { trigger: list, start: 'top 75%', once: true } });
+    list.querySelectorAll<HTMLElement>('[data-step], [data-line]').forEach((item) => {
+      if (item.hasAttribute('data-line')) {
+        timeline.fromTo(item, { clipPath: 'inset(0% 100% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'power1.inOut' });
+      } else {
+        timeline.fromTo(item, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' });
+      }
+    });
+  }
+</script>
+
+<style>
+.steps { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.step { display: flex; flex-direction: column; align-items: center; max-width: 19.6875rem; text-align: center; }
+.num { display: grid; place-items: center; padding: 0.875rem; border: 0.0625rem solid #ffffff1f; border-radius: 100rem; }
+.step h3 { margin-top: 1.5rem; font-family: var(--font-body); letter-spacing: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.1111; }
+.step p { margin-top: 0.5rem; font-size: 0.9375rem; line-height: 1.3333; color: var(--color-muted); }
+.chips, .teams { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; font-size: 0.75rem; line-height: 1.3333; color: var(--color-muted); }
+.chips { margin-top: 1rem; }
+.chips li, .teams li { padding: 0.375rem 0.625rem; border: 0.0625rem solid var(--color-border); border-radius: 0.5rem; background: var(--color-surface); }
+.line { align-self: center; padding: 1.5rem 0.03125rem; background: linear-gradient(180deg, transparent, #c8b0ff, transparent); }
+
+@media (min-width: 62rem) {
+  .steps { position: relative; flex-direction: row; align-items: flex-start; justify-content: space-between; }
+  .step { flex: 0 1 19.6875rem; }
+  /* each line runs between two number circles */
+  .line { position: absolute; top: 1.625rem; width: calc((100% - 19.6875rem) / 2 - 7.5rem); padding: 0.03125rem 0; background: linear-gradient(90deg, transparent, #c8b0ff, transparent); }
+  .line-1 { left: 13.59375rem; }
+  .line-2 { left: calc(50% + 3.75rem); }
+}
+
+/* photo with floating cards; --u is one Figma pixel of the 1440 design */
+.scene { container-type: inline-size; overflow: hidden; }
+.stage { --u: calc(100cqw / 1440); position: relative; aspect-ratio: 1440 / 823; }
+.band { position: absolute; inset-inline: calc(var(--u) * -8); top: calc(var(--u) * 431); height: calc(var(--u) * 570); max-height: calc(100% - calc(var(--u) * 431)); border-radius: calc(var(--u) * 1000); filter: blur(calc(var(--u) * 40)); opacity: 0.8; background: linear-gradient(#fff, #a7d7ff 15%, #c9d2fb 32%, #dad0f9 48%, #ebcdf7 64%); }
+.portrait { position: absolute; top: 0; left: calc(var(--u) * 395); width: calc(var(--u) * 649); max-width: none; height: calc(var(--u) * 789); object-fit: cover; object-position: top; }
+.fade { position: absolute; inset: auto 0 0; height: calc(var(--u) * 321); background: linear-gradient(#fff0, #fff 82%); }
+
+.cards > * { position: absolute; }
+.card-ui { border: calc(var(--u) * 1) solid transparent; border-radius: calc(var(--u) * 8); background: linear-gradient(#fff, #fff) padding-box, linear-gradient(150deg, #9fd0ff, #fff 45%, #d5c2ff) border-box; box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) #8282821f; padding: calc(var(--u) * 16); }
+.agent { left: calc(var(--u) * 80); top: calc(var(--u) * 287); width: calc(var(--u) * 300); display: grid; gap: calc(var(--u) * 12); }
+.agent-head { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.avatar { flex: none; width: calc(var(--u) * 48); aspect-ratio: 1; overflow: hidden; border: calc(var(--u) * 1.2) solid #fff; border-radius: 50%; background: linear-gradient(#fff0, #3b82f6); box-shadow: 0 calc(var(--u) * 2.4) calc(var(--u) * 4.8) #8282821f; }
+.avatar img { width: 100%; height: 119%; max-width: none; object-fit: cover; object-position: top; translate: 0 4%; }
+.agent-text { flex: 1; display: grid; gap: calc(var(--u) * 4); }
+.agent-name { display: flex; justify-content: space-between; align-items: center; font-size: calc(var(--u) * 20); line-height: 1.2; }
+.agent-name b { font-weight: 500; }
+.online { display: flex; align-items: center; gap: calc(var(--u) * 4); font-size: calc(var(--u) * 15); color: #6eda60; }
+.online i { width: calc(var(--u) * 9); aspect-ratio: 1; border: calc(var(--u) * 1) solid #6eda60; border-radius: 50%; background: #6eda60 content-box; padding: calc(var(--u) * 1); }
+.agent-meta { display: flex; gap: calc(var(--u) * 8); font-size: calc(var(--u) * 15); line-height: 1.3333; color: var(--color-muted); }
+.agent-meta span + span { padding-left: calc(var(--u) * 8); border-left: calc(var(--u) * 1) solid var(--color-border); }
+.teams { flex-wrap: nowrap; gap: calc(var(--u) * 6); padding-top: calc(var(--u) * 12); border-top: calc(var(--u) * 1) solid var(--color-border); font-size: calc(var(--u) * 12); }
+.teams li { flex: 1; text-align: center; padding: calc(var(--u) * 4) calc(var(--u) * 10); border-radius: calc(var(--u) * 8); }
+.pill { display: flex; align-items: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 8) calc(var(--u) * 12); border-radius: 100rem; background: #fff; box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) #8282821f; font-size: calc(var(--u) * 16); line-height: 1.5; white-space: nowrap; }
+.pill img { width: calc(var(--u) * 18); }
+.lock { left: calc(var(--u) * 175); top: calc(var(--u) * 511); }
+.audit { left: calc(var(--u) * 1159); top: calc(var(--u) * 319); }
+.onboard { left: calc(var(--u) * 997); top: calc(var(--u) * 511); display: grid; gap: calc(var(--u) * 8); font-size: calc(var(--u) * 16); line-height: 1.25; }
+.onboard-title { display: flex; align-items: center; gap: calc(var(--u) * 8); padding-bottom: calc(var(--u) * 8); border-bottom: calc(var(--u) * 1) solid var(--color-border); font-weight: 500; }
+.onboard-title i { width: calc(var(--u) * 13); padding: calc(var(--u) * 1.5); }
+.onboard ul { display: grid; gap: calc(var(--u) * 8); min-width: calc(var(--u) * 274); }
+.onboard li { display: flex; align-items: center; gap: calc(var(--u) * 6); white-space: nowrap; }
+.onboard li img { width: calc(var(--u) * 18); }
+.onboard li.done { color: #878787; }
+.onboard .bar { height: calc(var(--u) * 2); margin-top: calc(var(--u) * 8); border-radius: calc(var(--u) * 12); background: var(--color-border); }
+.onboard .bar span { display: block; width: 57%; height: 100%; border-radius: inherit; background: var(--color-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .spin { animation: turn 1.4s linear infinite; }
+  @keyframes turn { to { rotate: 360deg; } }
+}
+
+/* phones: photo first, cards stacked under it at readable sizes */
+@media (max-width: 47.99rem) {
+  .scene { container-type: normal; }
+  .stage { --u: 0.0625rem; aspect-ratio: auto; padding: 2rem 1.25rem; }
+  .portrait { position: relative; display: block; left: 0; width: 100%; max-width: 26rem; height: auto; margin-inline: auto; }
+  .band, .fade { display: none; }
+  .cards { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: -2rem; }
+  .cards > * { position: static; width: 100%; max-width: 20rem; }
+  .cards > .pill { width: auto; font-size: 0.875rem; }
+  .onboard ul { min-width: 0; }
+}
+</style>

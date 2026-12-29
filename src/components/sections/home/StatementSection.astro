@@ -1,0 +1,61 @@
+---
+import Container from '../../ui/Container.astro';
+
+// Title case is typed out: CSS capitalize would capitalise every split letter.
+const before = 'Every Enterprise Already Holds Its Intelligence In Documents, Systems And People.';
+const after = 'Brings It Together, So Models Can Reason Over It, Agents Can Act On It And Every Team Can Put It To Work, On Infrastructure You Control.';
+const orbs = [
+  { bg: 'orb-blue', icon: 'books', size: 'size-11', iconSize: 24 },
+  { bg: 'orb-brand', icon: 'mark', size: 'size-16', iconSize: 32 },
+  { bg: 'orb-blue', icon: 'bolt', size: 'size-11', iconSize: 24 },
+];
+---
+
+<section class="section-padding">
+  <Container class="flex flex-col items-center text-center">
+    <div aria-hidden="true" class="flex items-center gap-4">
+      {orbs.map((orb) => (
+        <span class:list={['grid aspect-square place-items-center rounded-full border-2 border-[#e0e0e080] bg-cover', orb.size]} style={`background-image:url(/images/statement/${orb.bg}.svg)`}>
+          <img src={`/images/statement/${orb.icon}.svg`} alt="" width={orb.iconSize} height={orb.iconSize} />
+        </span>
+      ))}
+    </div>
+
+    <p class="sr-only">{before} Medha {after}</p>
+    <p data-scrub aria-hidden="true" class="mt-8 max-w-[71rem] text-[clamp(1.5rem,2.6389vw,2.375rem)] leading-[1.4] text-foreground">
+      {before} <span data-brand class="text-[#a9a6f6]">Medha</span> {after}
+    </p>
+
+    <img src="/images/statement/line.svg" alt="" width="1105" height="1" class="mt-10 h-px w-full max-w-[69.0625rem]" />
+  </Container>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import { SplitText } from 'gsap/SplitText';
+
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  const text = document.querySelector<HTMLElement>('[data-scrub]');
+  if (text && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const { chars } = SplitText.create(text, { type: 'words,chars', aria: 'none' });
+    const brand = chars.filter((char) => char.closest('[data-brand]'));
+    const brandColor = gsap.utils.interpolate(['#95a2ef', '#b4a6ff', '#cba9ee']);
+
+    // Each letter goes grey → pink → lavender → blue → its resting colour, so a gradient band leads the fill.
+    const timeline = gsap.timeline({
+      scrollTrigger: { trigger: text, start: 'top 85%', end: 'bottom 45%', scrub: true },
+    });
+    chars.forEach((char, i) => {
+      const n = brand.indexOf(char);
+      const rest = n < 0 ? '#101010' : brandColor(n / (brand.length - 1));
+      timeline.fromTo(
+        char,
+        { color: '#c2c2c2' },
+        { keyframes: { color: ['#e0b0de', '#b4a6ff', '#7fa8f2', rest], easeEach: 'none' }, ease: 'none', duration: 24 },
+        i,
+      );
+    });
+  }
+</script>

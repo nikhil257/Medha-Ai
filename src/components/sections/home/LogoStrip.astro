@@ -1,0 +1,50 @@
+---
+/* [file, name, image width, image height, slot width in the design] in px */
+const logos = [
+  ['coinbase.svg', 'Coinbase', 127, 22, 186],
+  ['feynman-point.svg', 'Feynman Point', 145, 30, 170],
+  ['bloccelerate.svg', 'Bloccelerate', 146, 25, 186],
+  ['blocktower.svg', 'BlockTower', 171, 23, 186],
+  ['modular-capital.png', 'Modular Capital', 190, 66, 190],
+  ['spartan.svg', 'Spartan', 126, 19, 186],
+] as const;
+// The track holds two identical halves and slides by one; each half is two sets, so it outspans wide screens.
+const sets = [0, 1, 2, 3];
+---
+
+<section class="pt-10 pb-6 text-center">
+  <p class="padding-global text-sm leading-[1.4286] font-medium text-muted uppercase">Indian Build With Medha</p>
+
+  <div class="strip mt-4 overflow-hidden">
+    <div class="track flex w-max">
+      {sets.map((set) => (
+        <ul class="set flex items-center" aria-hidden={set > 0 ? 'true' : undefined}>
+          {logos.map(([file, name, width, height, slot]) => (
+            <li class="flex min-h-[4.125rem] shrink-0 items-center opacity-50" style={`padding-inline:${(slot - width + 80) / 32}rem`}>
+              <img src={`/images/logos/${file}`} alt={name} width={width} height={height} class="max-w-none" />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* fade the logos out at both edges */
+  .strip {
+    mask-image: linear-gradient(90deg, transparent, #000 min(12.5rem, 18%), #000 max(100% - 12.5rem, 82%), transparent);
+  }
+  .track {
+    animation: slide 60s linear infinite;
+  }
+  @keyframes slide {
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .strip { mask-image: none; }
+    .track { width: auto; animation: none; }
+    .set { flex-wrap: wrap; justify-content: center; }
+    .set[aria-hidden] { display: none; }
+  }
+</style>

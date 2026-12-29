@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="13.9604" height="13.961" viewBox="0 0 13.9604 13.961" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Union">
+<path d="M0 8.24959C1.00832 10.6386 6.51495 8.95895 6.59251 13.961C5.0025 10.8627 0.620495 13.401 0 8.24959Z" fill="url(#paint0_radial_161_20798)"/>
+<path d="M13.9604 8.24959C13.3399 13.401 8.95794 10.8627 7.36793 13.961C7.44549 8.95896 12.9521 10.6386 13.9604 8.24959Z" fill="url(#paint1_radial_161_20798)"/>
+<path d="M6.98051 0C6.98051 1.90374 10.9745 3.09825 10.9746 5.52453C10.9746 8.32417 7.75609 9.22026 7.29068 11.4973C7.13556 7.98838 9.81122 8.66015 9.81122 5.52453C9.81111 3.77026 7.67861 3.54613 6.98051 1.8292C6.28247 3.54628 4.14934 3.77021 4.14922 5.52453C4.14922 8.66015 6.82488 7.98838 6.66977 11.4973C6.20435 9.22026 2.9858 8.32417 2.9858 5.52453C2.98596 3.09825 6.98051 1.90374 6.98051 0Z" fill="url(#paint2_radial_161_20798)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_161_20798" cx="0" cy="0" r="1" gradientTransform="matrix(-15.5795 -42.3251 17.9194 -16.887 17.8432 42.3251)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.58113" stop-color="white"/>
+<stop offset="0.689502" stop-color="#FECCA9"/>
+<stop offset="0.803127" stop-color="#C1A6FF"/>
+<stop offset="0.89534" stop-color="#95A2EF"/>
+<stop offset="0.955887" stop-color="#79BBF1"/>
+<stop offset="1" stop-color="#38A5FE"/>
+</radialGradient>
+<radialGradient id="paint1_radial_161_20798" cx="0" cy="0" r="1" gradientTransform="matrix(-15.5795 -42.3251 17.9194 -16.887 17.8432 42.3251)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.58113" stop-color="white"/>
+<stop offset="0.689502" stop-color="#FECCA9"/>
+<stop offset="0.803127" stop-color="#C1A6FF"/>
+<stop offset="0.89534" stop-color="#95A2EF"/>
+<stop offset="0.955887" stop-color="#79BBF1"/>
+<stop offset="1" stop-color="#38A5FE"/>
+</radialGradient>
+<radialGradient id="paint2_radial_161_20798" cx="0" cy="0" r="1" gradientTransform="matrix(-15.5795 -42.3251 17.9194 -16.887 17.8432 42.3251)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.58113" stop-color="white"/>
+<stop offset="0.689502" stop-color="#FECCA9"/>
+<stop offset="0.803127" stop-color="#C1A6FF"/>
+<stop offset="0.89534" stop-color="#95A2EF"/>
+<stop offset="0.955887" stop-color="#79BBF1"/>
+<stop offset="1" stop-color="#38A5FE"/>
+</radialGradient>
+</defs>
+</svg>

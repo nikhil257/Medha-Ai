@@ -1,0 +1,341 @@
+---
+/* The dashboard is drawn in code so it can animate. It scales with its panel like an image:
+   --u is one Figma pixel (the panel is 1280px wide in the design). */
+const rail = ['house', 'code', 'database', 'chat', 'bell', 'users', 'plugs'];
+const menu = [
+  { title: 'Main Menu', items: [['overview', 'Overview'], ['runs', 'Live Runs'], ['workflows', 'Workflows']] },
+  { title: 'Oversight', items: [['approvals', 'Approvals', '12'], ['exceptions', 'Exceptions', '5'], ['guardrails', 'Guardrails', '45'], ['audit', 'Audit Log']] },
+  { title: 'Analytics', items: [['cost', 'Cost & Usage'], ['evals', 'Evaluations'], ['routing', 'Model Routing'], ['feedback', 'Feedback']] },
+  { title: 'Infrastructure', items: [['database', 'Deployments'], ['code', 'GPU Clusters']] },
+];
+const kpis = [
+  { label: 'Task Completed', value: '18.512', change: '+12.4%' },
+  { label: 'Hours Saved', value: '537', unit: 'h', change: '+11.5%' },
+  { label: 'Straight-through Rate', value: '92.6%', change: '+1.8' },
+  { label: 'Cost per Task', value: '$0.061', change: '-9.2%', down: true },
+];
+// Segments per hour column; from the top: 4 IT, 5 Finance, the rest Support.
+const columns = [16, 18, 23, 23, 23, 14, 12, 16, 17, 11, 11, 15, 18, 18, 20, 21, 23, 23, 18, 16];
+const team = (i: number) => (i < 4 ? 'it' : i < 9 ? 'finance' : 'support');
+const approvals = [
+  { level: 'High', title: 'Credit $20 to Ben Ito for a late delivery', meta: 'support-assistant · Shopify · 52 s ago', text: 'Late delivery confirmed by the carrier. Policy allows credits up to', strong: '$25.' },
+  { level: 'Medium', title: 'Refund $129.00 to card ending 4242', meta: 'billing-agent · Stripe · 5 min ago', text: 'Matched to PO-4471 and the goods were received. Above the $10,000 limit for automatic payment.' },
+  { level: 'Low', title: 'Roll back deploy #1188', meta: '' },
+];
+const icon = (name: string) => `/images/hero/${name}.svg`;
+---
+
+<div class="dash" role="img" aria-label="Medha control tower: task and cost figures, agent activity by team and approvals waiting">
+  <div class="stage" aria-hidden="true">
+    <div class="app">
+      <div class="rail">
+        <div class="rail-head"><img class="logo" src={icon('logo')} alt="" /></div>
+        {rail.map((name, i) => <span class:list={['rail-item', { on: i === 0 }]}><img src={icon(name)} alt="" /></span>)}
+      </div>
+
+      <div class="side" data-rise style="--i:0">
+        <div class="side-head">
+          <span class="box workspace"><span class="ws-mark">✳</span>Flowdojo Studio<img src={icon('caret')} alt="" /></span>
+        </div>
+        <div class="side-body">
+          <div class="box search">
+            <span class="row"><img src={icon('search')} alt="" />Search anything...</span>
+            <span class="row"><img src={icon('command')} alt="" />K</span>
+          </div>
+          {menu.map((group) => (
+            <div class="group">
+              <p class="group-title">{group.title}</p>
+              {group.items.map(([name, label, count]) => (
+                <span class:list={['item', { on: label === 'Overview' }]}>
+                  <span class="row"><img src={icon(name!)} alt="" />{label}</span>
+                  {count && <span class="count" data-count>{count}</span>}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="main">
+        <div class="topbar" data-rise style="--i:1">
+          <span class="crumb">Control Tower <img src={icon('crumb')} alt="" /> <b>Overview</b></span>
+          <span class="row gap">
+            <span class="muted">Updated just now</span>
+            <span class="box env"><img src={icon('lock')} alt="" />prod-01· Your VPC</span>
+            <span class="box ask"><img src={icon('ask')} alt="" />Ask Medha AI</span>
+            <img class="alert" src={icon('alert')} alt="" />
+            <span class="box dark"><img src={icon('plus')} alt="" />New Agents</span>
+          </span>
+        </div>
+
+        <div class="content">
+          <div class="title-row" data-rise style="--i:2">
+            <div>
+              <p class="hello">Good Morning, Jamil👋🏻</p>
+              <p class="muted">Here's what your agents did across Acme Corp, live.</p>
+            </div>
+            <span class="row gap">
+              <span class="box">All Teams<img src={icon('caret')} alt="" /></span>
+              <span class="seg"><span class="on">24h</span><span>1W</span><span>1M</span></span>
+              <span class="box"><img src={icon('upload')} alt="" />Export</span>
+            </span>
+          </div>
+
+          <div class="grid">
+            <div class="col">
+              <div class="panel kpis" data-rise style="--i:3">
+                {kpis.map((kpi) => (
+                  <div class="kpi">
+                    <p class="muted">{kpi.label}</p>
+                    <p class="value"><span data-count>{kpi.value}</span>{kpi.unit && <small>{kpi.unit}</small>}</p>
+                    <p class="row gap muted"><span class:list={['delta', { down: kpi.down }]}>{kpi.change}</span>vs 24 hours</p>
+                  </div>
+                ))}
+              </div>
+
+              <div class="panel activity" data-rise style="--i:4">
+                <div class="card-head">
+                  <div>
+                    <p class="card-title">Agents Activity</p>
+                    <p class="muted">Tasks completed per hour, by team · last 24 hours</p>
+                  </div>
+                  <span class="row gap legend">
+                    <span class="row"><i class="support"></i>Support</span>
+                    <span class="row"><i class="finance"></i>Finance</span>
+                    <span class="row"><i class="it"></i>IT</span>
+                    <span class="seg"><span class="on">Chart</span><span>Table</span></span>
+                  </span>
+                </div>
+                <div class="plot">
+                  {['2.000', '1.500', '1.000', '500', '0'].map((label) => <p class="line">{label}</p>)}
+                  <div class="bars">
+                    {columns.map((size, c) => (
+                      <div class="bar" style={`--c:${c}`}>
+                        {Array.from({ length: size }, (_, i) => <i class={team(i)}></i>)}
+                      </div>
+                    ))}
+                  </div>
+                  <div class="hours">
+                    {['23:00', '02:00', '05:00', '08:00', '11:00', '14:00', '17:00'].map((hour) => <span>{hour}</span>)}
+                    <b>Now</b>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel card-head" data-rise style="--i:5">
+                <div>
+                  <p class="card-title">Workflows</p>
+                  <p class="muted">Steps run by agents and the people who approve them</p>
+                </div>
+                <span class="box">See All Workflow</span>
+              </div>
+            </div>
+
+            <div class="panel approvals" data-rise style="--i:5">
+              <div class="card-head">
+                <div>
+                  <p class="card-title">Need Your Approval</p>
+                  <p class="muted">Sensitive steps wait for you</p>
+                </div>
+              </div>
+              {approvals.map((a, i) => (
+                <div class="approval" data-rise style={`--i:${6 + i}`}>
+                  <p class="row between"><span class:list={['level', a.level.toLowerCase()]}>{a.level}</span><img src={icon('dots')} alt="" /></p>
+                  <p class="approval-title">{a.title}</p>
+                  {a.meta && (
+                    <>
+                      <p class="muted">{a.meta}</p>
+                      <p class="muted">{a.text} {a.strong && <b>{a.strong}</b>}</p>
+                      <p class="actions"><span class="box dark">Approve</span><span class="box">Review</span></p>
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const dash = document.querySelector<HTMLElement>('.dash');
+  if (dash) {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bars = Array.from(dash.querySelectorAll<HTMLElement>('.bar'));
+    let visible = false;
+
+    new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      if (visible) dash.classList.add('in');
+    }, { threshold: 0.15 }).observe(dash);
+
+    // Live feed: every few seconds the hours shift left and a new "Now" column arrives.
+    if (!still) {
+      let heights = bars.map((bar) => bar.children.length);
+      setInterval(() => {
+        if (!visible || document.hidden) return;
+        heights = [...heights.slice(1), 11 + Math.floor(Math.random() * 13)];
+        bars.forEach((bar, i) => {
+          const size = heights[i]!;
+          while (bar.children.length > size) bar.lastElementChild!.remove();
+          while (bar.children.length < size) bar.append(bar.lastElementChild!.cloneNode());
+          // cloned segments keep the scoping attribute; recolour by position from the top
+          Array.from(bar.children).forEach((segment, n) => (segment.className = n < 4 ? 'it' : n < 9 ? 'finance' : 'support'));
+        });
+      }, 2500);
+    }
+  }
+</script>
+
+<style>
+
+.dash { container-type: inline-size; }
+.stage {
+  --u: calc(100cqw / 1280);
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1280 / 540;
+  padding: calc(var(--u) * 12) calc(var(--u) * 12) 0;
+  border-radius: calc(var(--u) * 10) calc(var(--u) * 10) 0 0;
+  background: #ffffff1a;
+  font-size: calc(var(--u) * 10.47);
+  line-height: 1.333;
+}
+.app {
+  display: grid;
+  grid-template-columns: calc(var(--u) * 43.6) calc(var(--u) * 220.75) minmax(0, 1fr);
+  min-height: calc(var(--u) * 660);
+  overflow: hidden;
+  border-radius: calc(var(--u) * 8);
+  background: #f6f6f6;
+}
+img { width: calc(var(--u) * 10.47); flex: none; }
+p { margin: 0; }
+b { font-weight: 500; color: var(--color-foreground); }
+.muted { color: var(--color-muted); }
+.row { display: flex; align-items: center; gap: calc(var(--u) * 4); }
+.gap { gap: calc(var(--u) * 7); }
+.between { justify-content: space-between; }
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 4.4) calc(var(--u) * 8.7);
+  border: calc(var(--u) * 0.87) solid var(--color-border);
+  border-radius: calc(var(--u) * 5.2);
+  background: #fff;
+  font-weight: 500;
+  color: var(--color-foreground);
+  box-shadow: 0 calc(var(--u) * 3.5) calc(var(--u) * 1.75) calc(var(--u) * -3.5) #0000001f;
+}
+.dark { background: var(--color-foreground); border-color: var(--color-foreground); color: #fff; }
+.dark img { filter: none; }
+
+.rail { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 5.2); background: #f5f5f5; }
+.rail-head { display: grid; place-items: center; align-self: stretch; height: calc(var(--u) * 43.6); border-bottom: calc(var(--u) * 0.87) solid var(--color-border); margin-bottom: calc(var(--u) * 2); }
+.logo { width: calc(var(--u) * 24.4); }
+.rail-item { display: grid; place-items: center; width: calc(var(--u) * 24.4); aspect-ratio: 1; border-radius: calc(var(--u) * 7); }
+.rail-item img { width: calc(var(--u) * 12.2); }
+.rail-item.on { background: var(--color-border); }
+
+.side { border-left: calc(var(--u) * 0.87) solid var(--color-border); background: #f6f6f6; }
+.side-head { display: flex; height: calc(var(--u) * 44); padding: calc(var(--u) * 8.7) calc(var(--u) * 10.5); border-bottom: calc(var(--u) * 0.87) solid var(--color-border); }
+.workspace { flex: 1; justify-content: flex-start; padding: calc(var(--u) * 3.5) calc(var(--u) * 7) calc(var(--u) * 3.5) calc(var(--u) * 3.5); }
+.workspace img { margin-left: auto; }
+.ws-mark { display: grid; place-items: center; width: calc(var(--u) * 17.5); aspect-ratio: 1; border-radius: calc(var(--u) * 5.2); background: linear-gradient(#152892, #33a0f9); color: #fff; }
+.side-body { display: grid; gap: calc(var(--u) * 10.5); padding: calc(var(--u) * 8.7) calc(var(--u) * 10.5); }
+.search { justify-content: space-between; padding: calc(var(--u) * 5) calc(var(--u) * 7); border-radius: calc(var(--u) * 7); font-weight: 400; color: #878787; }
+.group { display: grid; gap: calc(var(--u) * 1.75); border-bottom: calc(var(--u) * 0.87) solid var(--color-border); padding-bottom: calc(var(--u) * 8.7); }
+.group-title { padding-inline: calc(var(--u) * 7); font-size: calc(var(--u) * 9.6); color: #878787; }
+.item { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 4.4) calc(var(--u) * 7) calc(var(--u) * 4.4) calc(var(--u) * 4.4); min-height: calc(var(--u) * 24.4); border-radius: calc(var(--u) * 7); color: var(--color-muted); }
+.item.on { background: var(--color-border); color: var(--color-foreground); font-weight: 500; }
+.count { padding: 0 calc(var(--u) * 4); border-radius: calc(var(--u) * 3.5); background: #3b82f614; color: var(--color-accent); font-size: calc(var(--u) * 8.7); line-height: 1.6; }
+
+.main { margin: calc(var(--u) * 8.7) calc(var(--u) * 8.7) calc(var(--u) * 8.7) 0; border: calc(var(--u) * 0.87) solid var(--color-border); border-radius: calc(var(--u) * 7); background: #fff; overflow: hidden; }
+.topbar { display: flex; align-items: center; justify-content: space-between; min-height: calc(var(--u) * 34.4); padding-inline: calc(var(--u) * 14); border-bottom: calc(var(--u) * 0.87) solid var(--color-border); }
+.crumb { display: flex; align-items: center; gap: calc(var(--u) * 5); font-size: calc(var(--u) * 12.2); color: #878787; }
+.env { background: #f5f5f5; font-weight: 400; }
+.ask { border-color: #c1a6ff; }
+.alert { width: calc(var(--u) * 24.4); }
+.topbar .dark { padding: calc(var(--u) * 5.2) calc(var(--u) * 7); }
+
+.content { display: grid; gap: calc(var(--u) * 12.2); padding: calc(var(--u) * 10.5) calc(var(--u) * 14); }
+.title-row { display: flex; align-items: flex-end; justify-content: space-between; }
+.hello { font-size: calc(var(--u) * 14); font-weight: 500; }
+.seg { display: flex; padding: calc(var(--u) * 1.75); border-radius: calc(var(--u) * 5.2); background: #f5f5f5; font-weight: 500; color: var(--color-muted); }
+.seg span { padding: calc(var(--u) * 3.5) calc(var(--u) * 10.5); border-radius: calc(var(--u) * 3.5); }
+.seg .on { background: #fff; color: var(--color-foreground); box-shadow: 0 calc(var(--u) * 3.5) calc(var(--u) * 1.75) calc(var(--u) * -3.5) #0000001f; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 637fr) minmax(0, 305fr); gap: calc(var(--u) * 11.3); align-items: start; }
+.col { display: grid; gap: calc(var(--u) * 10.5); }
+.panel { border: calc(var(--u) * 0.87) solid var(--color-border); border-radius: calc(var(--u) * 7); background: #fff; box-shadow: 0 calc(var(--u) * 0.87) calc(var(--u) * 1.75) #82828214; }
+.card-head { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 8.7) calc(var(--u) * 14); }
+.activity .card-head, .approvals .card-head { border-bottom: calc(var(--u) * 0.87) solid var(--color-border); }
+.card-title { font-size: calc(var(--u) * 12.2); font-weight: 500; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); }
+.kpi { display: grid; gap: calc(var(--u) * 7); padding: calc(var(--u) * 10.5) calc(var(--u) * 14); }
+.kpi + .kpi { border-left: calc(var(--u) * 0.87) solid var(--color-border); }
+.kpi > p:first-child { margin-bottom: calc(var(--u) * 7); }
+.value { font-size: calc(var(--u) * 17.5); font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.value small { font-size: calc(var(--u) * 10.47); font-weight: 400; color: var(--color-muted); }
+.delta { padding: calc(var(--u) * 0.5) calc(var(--u) * 5.2); border-radius: calc(var(--u) * 5.2); background: #e6f4eb; color: #23843e; font-weight: 500; }
+.delta.down { background: #fee5dc; color: #d40000; }
+
+.legend { gap: calc(var(--u) * 10.5); }
+.legend i { width: calc(var(--u) * 14); height: calc(var(--u) * 3.5); border-radius: calc(var(--u) * 2); }
+.support { background: #28a7f0; }
+.finance { background: #7f59d5; }
+.it { background: #d175c2; }
+.plot { position: relative; display: grid; grid-template-rows: repeat(4, calc(var(--u) * 40.6)) calc(var(--u) * 10); padding: calc(var(--u) * 14) calc(var(--u) * 14) calc(var(--u) * 30); font-size: calc(var(--u) * 9.6); color: var(--color-muted); }
+.line { display: flex; align-items: center; gap: calc(var(--u) * 7); align-self: start; line-height: 1; }
+.line::after { content: ''; flex: 1; border-top: calc(var(--u) * 0.87) dashed var(--color-border); }
+.bars { position: absolute; left: calc(var(--u) * 46); right: calc(var(--u) * 14); bottom: calc(var(--u) * 35); display: flex; align-items: flex-end; gap: calc(var(--u) * 2); }
+.bar { flex: 1; display: flex; flex-direction: column; gap: calc(var(--u) * 1.75); }
+.bar i { height: calc(var(--u) * 3.5); border-radius: calc(var(--u) * 2); }
+.hours { position: absolute; left: calc(var(--u) * 105); right: calc(var(--u) * 14); bottom: calc(var(--u) * 14); display: flex; justify-content: space-between; }
+
+.approvals { display: grid; gap: calc(var(--u) * 8); padding-bottom: calc(var(--u) * 8); }
+.approval { display: grid; gap: calc(var(--u) * 5); margin-inline: calc(var(--u) * 8); padding: calc(var(--u) * 10); border: calc(var(--u) * 0.87) solid var(--color-border); border-radius: calc(var(--u) * 7); }
+.approval-title { font-weight: 500; }
+.level { padding: calc(var(--u) * 1) calc(var(--u) * 6); border-radius: calc(var(--u) * 4); font-weight: 500; }
+.level.high { background: #fee5dc; color: #d40000; }
+.level.medium { background: #fff6e0; color: #c98a00; }
+.level.low { background: #f5f5f5; color: var(--color-muted); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 6); }
+
+.rail-item.on, .item.on { position: relative; }
+.rail-item.on::before, .item.on::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--u) * -9.6);
+  width: calc(var(--u) * 1.75);
+  height: calc(var(--u) * 12.2);
+  border-radius: 0 calc(var(--u) * 7) calc(var(--u) * 7) 0;
+  background: var(--color-foreground);
+}
+.item.on::before { left: calc(var(--u) * -10.5); }
+
+/* entrance: blocks rise one after another, then the bars grow from the baseline */
+@media (prefers-reduced-motion: no-preference) {
+  [data-rise] { opacity: 0; translate: 0 calc(var(--u) * 14); transition: opacity 0.7s ease, translate 0.7s ease; transition-delay: calc(var(--i) * 0.09s); }
+  .in [data-rise] { opacity: 1; translate: 0; }
+  .bar { clip-path: inset(100% 0 0); transition: clip-path 0.9s ease; transition-delay: calc(0.5s + var(--c) * 0.04s); }
+  .in .bar { clip-path: inset(0); }
+}
+
+/* small screens: zoom in past the sidebar; figures in two rows, chart below */
+@container (max-width: 40rem) {
+  .stage { --u: calc(100cqw / 430); aspect-ratio: 430 / 520; }
+  .app { width: calc(var(--u) * 690); margin-left: calc(var(--u) * -264); }
+  .topbar > .gap, .title-row > .gap, .approvals, .legend .seg { display: none; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .kpi:nth-child(3) { border-left: 0; }
+  .kpi:nth-child(n + 3) { border-top: calc(var(--u) * 0.87) solid var(--color-border); }
+  .activity .card-head { flex-wrap: wrap; gap: calc(var(--u) * 6); }
+}
+</style>

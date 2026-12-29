@@ -1,0 +1,37 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Footer from '../components/layout/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title = 'Medha AI', description = 'The enterprise intelligence platform. Build, deploy, and orchestrate intelligence at scale.', noindex = false } = Astro.props;
+
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/images/brand/mark.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <Font cssVariable="--font-geist" preload={[{ weight: 400 }, { weight: 500 }]} />
+    <Font cssVariable="--font-roboto-serif" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-el-messiri" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+  </head>
+  <body>
+    <slot />
+    <Footer />
+
+    <script src="../scripts/smooth-scroll.js"></script>
+    <script src="../scripts/animations-init.js"></script>
+  </body>
+</html>

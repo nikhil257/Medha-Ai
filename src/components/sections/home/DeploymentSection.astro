@@ -1,0 +1,110 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+
+const options = [
+  { icon: 'cloud', name: 'Managed Cloud' },
+  { icon: 'lock', name: 'Your VPC' },
+  { icon: 'drives', name: 'On-Premises' },
+  { icon: 'wifi-x', name: 'Air-Gapped' },
+];
+/* one value per option, in the same order; `true` shows the check badge */
+const rows: [string, (string | true)[]][] = [
+  ['Where it runs', ['Single-tenant, in your region', 'Your AWS, Azure or GCP account', 'Your own servers and GPUs', 'An isolated network, no internet']],
+  ['Who manages it', ['Medha, 24 × 7', 'Medha deploys, you control', 'Your IT team, Medha on call', 'Your team, with offline updates']],
+  ['Your own keys', ['Optional', true, true, true]],
+  ['Time to go live', ['Same day', '1–2 weeks', '4–6 weeks', '6–8 weeks']],
+  ['Best for', ['Pilots & fast-moving teams', 'Regulated enterprises', 'Strict data residency', 'Defence & government']],
+];
+const badges = [
+  ['soc2', 'SOC 2 Type II'],
+  ['iso', 'ISO 27001'],
+  ['gdpr', 'GDPR ready'],
+  ['sso', 'SSO & SCIM'],
+  ['roles', 'Role-based access'],
+  ['audit', 'Full audit trail'],
+];
+---
+
+<section class="deploy relative isolate overflow-hidden bg-white py-14 large:py-20">
+  <img class="glyphs left" src="/images/deploy/glyphs.svg" alt="" width="566" height="300" loading="lazy" />
+  <img class="glyphs right" src="/images/deploy/glyphs.svg" alt="" width="566" height="300" loading="lazy" />
+
+  <Container class="flex flex-col items-center gap-4 text-center">
+    <Eyebrow class="uppercase">Deployment</Eyebrow>
+    <h2 fd-animate="fade-up" class="heading-h3">Deploy Where Your Data Lives.</h2>
+    <p fd-animate="fade-up" class="max-w-[32rem] text-muted">
+      Run the same platform in our cloud, your cloud or your data centre, and move between them without rewriting a line.
+    </p>
+  </Container>
+
+  <Container class="mt-10 flex flex-col items-center gap-7 large:mt-16">
+    <div fd-animate="fade-up" class="scroller" tabindex="0" role="region" aria-label="Deployment options compared">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            {options.map((option) => (
+              <th scope="col">
+                <div class="option">
+                  <img src={`/images/deploy/${option.icon}.svg`} alt="" width="24" height="24" />
+                  <span class="flex flex-col gap-1">
+                    <span class="text-lg leading-5 font-medium">{option.name}</span>
+                    <span class="text-[0.9375rem] leading-5 font-normal text-muted">Run by Medha AI</span>
+                  </span>
+                </div>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, values]) => (
+            <tr>
+              <th scope="row">{label}</th>
+              {values.map((value) => (
+                <td>
+                  {value === true ? (
+                    <span class="flex items-center gap-1.5"><img src="/images/deploy/yes.svg" alt="" width="18" height="18" />Yes</span>
+                  ) : value}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="flex flex-wrap justify-center gap-2">
+      {badges.map(([icon, label]) => (
+        <li class="flex items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 py-1.5 text-sm leading-[1.4286]">
+          <img src={`/images/deploy/${icon}.svg`} alt="" width="20" height="20" />
+          {label}
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+/* script letters behind the table, faded at their edges */
+.glyphs { position: absolute; z-index: -1; max-width: none; pointer-events: none; mask-image: radial-gradient(closest-side, #000 55%, transparent); }
+.glyphs.left { left: -5rem; top: 12.125rem; }
+.glyphs.right { right: -5rem; bottom: 3.625rem; }
+
+.scroller { width: 100%; overflow-x: auto; border: 0.0625rem solid var(--color-border); border-radius: 0.75rem; background: #fff; box-shadow: 0 0.75rem 1rem #8282821f, 0 0 0 0.25rem #38a5fe1a; }
+table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; line-height: 1.25; }
+thead th, thead td { padding: 1.5rem 0; vertical-align: top; }
+thead th { padding-inline: 1.5rem; }
+.option { display: flex; flex-direction: column; gap: 1.5rem; padding: 0.75rem; border: 0.0625rem solid var(--color-border); border-radius: 0.5rem; }
+thead th:nth-of-type(1) .option { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(160deg, #9fd0ff, #d5c2ff 55%, #f7c6e6) border-box; box-shadow: 0 0 0 0.15625rem #8a4dff1a; }
+tbody th, tbody td { padding: 1rem 1.5rem; border-top: 0.0625rem solid var(--color-border); }
+tbody th { position: sticky; left: 0; background: #fff; font-weight: 400; color: var(--color-muted); }
+tbody td { font-weight: 500; }
+/* the recommended column */
+tbody td:nth-of-type(1) { background: #8a4dff0a; }
+@media (max-width: 47.99rem) {
+  tbody th, tbody td { padding-inline: 1rem; font-size: 0.875rem; }
+  thead th { padding-inline: 0.5rem; }
+  .glyphs { display: none; }
+}
+</style>

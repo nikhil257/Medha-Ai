@@ -1,0 +1,126 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import Button from '../../ui/Button.astro';
+
+/* shortcut: Figma only gives the yearly prices. Monthly is worked back from "Save 20%" (yearly / 0.8), replace with real prices. */
+const plans = [
+  {
+    name: 'Starter', yearly: '$39', monthly: '$49', action: 'Start for Free', variant: 'light' as const,
+    features: ['$50 in credits every month', 'Models, agents and knowledge search', 'Up to 3 agents and 5 workflows', 'Community support'],
+  },
+  {
+    name: 'Growth', yearly: '$499', monthly: '$624', action: 'Start 14-Day Trial', variant: 'dark' as const, popular: true,
+    features: ['Everything in Starter', '$500 in credits, then pay as you go', 'Unlimited agents and workflows', 'All 200+ connectors and SSO', 'Email and chat support'],
+  },
+  {
+    name: 'Enterprise', custom: true, action: 'Talk to Sales', variant: 'light' as const,
+    features: ['Private VPC, on-premises or air-gapped', 'Dedicated GPUs and fine-tuning', 'SSO, SCIM, RBAC and audit export', 'Solutions engineers alongside your team', '99.95% uptime SLA'],
+  },
+];
+---
+
+<section class="pricing bg-white py-14 large:py-20">
+  <Container class="flex flex-col items-center gap-4 text-center">
+    <Eyebrow class="uppercase">Pricing</Eyebrow>
+    <h2 fd-animate="fade-up" class="heading-h3">Start Free. Scale When You're Ready.</h2>
+    <p fd-animate="fade-up" class="max-w-[32rem] text-muted">
+      Simple plans for teams getting started, and an enterprise plan for private deployments at scale.
+    </p>
+  </Container>
+
+  <Container class="mt-10 flex flex-col items-center gap-8 large:mt-16">
+    <div class="flex items-center gap-3 text-sm leading-[1.1429] font-medium">
+      <div class="toggle" role="group" aria-label="Billing period">
+        <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
+        <button type="button" data-period="yearly" aria-pressed="true">Yearly</button>
+      </div>
+      <span class="save">Save 20%</span>
+    </div>
+
+    <ul fd-animate="fade-up" class="plans">
+      {plans.map((plan) => (
+        <li class:list={['plan', { popular: plan.popular, custom: plan.custom }]}>
+          {plan.popular && <img class="glow" src="/images/pricing/glow.svg" alt="" loading="lazy" />}
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="name">{plan.name}</h3>
+              {plan.popular && <span class="badge">MOST POPULAR</span>}
+            </div>
+            <p class="text-5xl leading-none font-medium">
+              {plan.custom ? 'Custom' : (
+                <>
+                  <span class="price" data-monthly={plan.monthly} data-yearly={plan.yearly}>{plan.yearly}</span><span class="text-base font-normal text-muted">/Month</span>
+                </>
+              )}
+            </p>
+            <p class="text-[0.9375rem] leading-[1.6] text-muted">For startups running their first sales motion.</p>
+          </div>
+
+          <div class="mt-6 flex flex-col gap-4 border-t border-border pt-6">
+            <p class="font-medium">What’s Included:</p>
+            <ul class="flex flex-col gap-3">
+              {plan.features.map((feature) => (
+                <li class="flex items-center gap-1.5 text-sm leading-[1.4286] text-muted">
+                  <img src={`/images/pricing/${plan.popular ? 'check-blue' : 'check'}.svg`} alt="" width="20" height="20" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="mt-auto pt-8">
+            <Button text={plan.action} link="#" variant={plan.variant} class="action" />
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <p class="text-center text-muted">
+      Prices in USD. Usage beyond included credits is billed per token, per agent run and per indexed document.
+      <a href="#" class="api">See API pricing <img src="/images/pricing/arrow.svg" alt="" width="16" height="16" /></a>
+    </p>
+  </Container>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.pricing');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = section?.querySelectorAll<HTMLButtonElement>('[data-period]') ?? [];
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const period = button.dataset.period as 'monthly' | 'yearly';
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+      section!.querySelectorAll<HTMLElement>('.price').forEach((price) => {
+        price.textContent = price.dataset[period]!;
+        if (!still.matches) price.animate({ opacity: [0, 1], translate: ['0 0.5rem', '0 0'] }, { duration: 400, easing: 'ease-out' });
+      });
+    });
+  });
+</script>
+
+<style>
+.toggle { display: flex; padding: 0.125rem; border-radius: 100rem; background: #f6f6f6; }
+.toggle button { min-width: 5.25rem; padding: 0.375rem 0.75rem; border-radius: 100rem; color: var(--color-muted); cursor: pointer; transition: color 0.3s, background-color 0.3s, box-shadow 0.3s; }
+.toggle button[aria-pressed='true'] { background: #fff; color: var(--color-foreground); box-shadow: 0 0.25rem 0.125rem -0.25rem #0000001f; }
+.save { padding: 0.5rem 0.75rem; border-radius: 100rem; background: #65a3581a; color: #65a358; }
+
+.plans { display: grid; width: 100%; overflow: hidden; border: 0.0625rem solid var(--color-border); border-radius: 0.75rem; }
+.plan { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; padding: 1.5rem; background: #fff; }
+.plan + .plan { border-top: 0.0625rem solid var(--color-border); }
+.popular { box-shadow: inset 0 0.125rem var(--color-accent); }
+.custom { background: #fcfbfc; }
+.glow { position: absolute; z-index: -1; left: calc(50% - 11.5rem); top: calc(50% - 5rem); width: 44.25rem; max-width: none; rotate: -60deg; pointer-events: none; }
+.name { font-family: var(--font-body); font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.plan :global(.action) { display: flex; width: 100%; justify-content: center; }
+.custom :global(.action) { border: 0.0625rem solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #38a5fe, #c0a6ff 50%, #ffcba8) border-box; box-shadow: none; }
+.api { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500; color: #9874f0; }
+.api:hover { text-decoration: underline; }
+@media (min-width: 62rem) {
+  .plans { grid-template-columns: repeat(3, 1fr); }
+  .plan { min-height: 31.625rem; }
+  .plan + .plan { border-top: 0; border-left: 0.0625rem solid var(--color-border); }
+}
+</style>

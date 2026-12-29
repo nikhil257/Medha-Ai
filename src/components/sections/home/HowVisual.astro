@@ -1,0 +1,129 @@
+---
+/* The three cards in one "How it works" panel. Only Build is in Figma; Deploy and Orchestrate are ours, in the same style. */
+export interface Card {
+  title: string;
+  sub?: string;
+  chip?: string;
+  chipCheck?: boolean;
+  rows?: { icon?: string; label: string; note?: string; end?: 'check' | 'spinner' | string }[];
+  metrics?: [label: string, percent: number][];
+  facts?: { label: string; value: string; icon?: 'loss' | 'lock' }[];
+  team?: [before: string, strong: string, after: string];
+  actions?: string[];
+}
+interface Props {
+  cards: [Card, Card, Card];
+}
+const { cards } = Astro.props;
+const src = (name: string) => `/images/how/${name}.svg`;
+---
+
+<div class="scene">
+  {cards.map((card, i) => (
+    <div class:list={['mock rise', ['left', 'middle', 'right'][i]]}>
+      <div class="head">
+        <div>
+          <p class="title">{card.title}</p>
+          {card.sub && <p class="sub">{card.sub}</p>}
+        </div>
+        {card.chip && <span class="chip">{card.chipCheck && <img src={src('synced')} alt="" width="12" height="12" />}{card.chip}</span>}
+      </div>
+
+      {card.rows && (
+        <ul class="rows">
+          {card.rows.map((row) => (
+            <li>
+              {row.icon && <span class="tile"><img src={src(row.icon)} alt="" width="14" height="14" /></span>}
+              <span class="grow"><b>{row.label}</b>{row.note && <span>{row.note}</span>}</span>
+              {row.end === 'check' && <img class="end" src={src('check')} alt="Done" width="16" height="16" />}
+              {row.end === 'spinner' && <img class="end spin" src={src('spinner')} alt="In progress" width="16" height="16" />}
+              {row.end && row.end !== 'check' && row.end !== 'spinner' && <span class="chip">{row.end}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {card.metrics && (
+        <ul class="metrics">
+          {card.metrics.map(([label, percent]) => (
+            <li>
+              <p><span>{label}</span><span>{percent}%</span></p>
+              <span class="meter"><i style={`width:${percent}%`}></i></span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {card.facts && (
+        <ul class="facts">
+          {card.facts.map((fact) => (
+            <li>
+              <span>{fact.label}</span>
+              <b>{fact.icon && <img class={fact.icon} src={src(fact.icon)} alt="" />}{fact.value}</b>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {card.team && (
+        <div class="team">
+          <span class="faces">{[1, 2, 3].map((n) => <img src={`/images/hero/avatar-${n}.png`} alt="" width="24" height="24" />)}</span>
+          <p>{card.team[0]} <b>{card.team[1]}</b> {card.team[2]}</p>
+        </div>
+      )}
+
+      {card.actions && <p class="actions">{card.actions.map((action) => <span>{action}</span>)}</p>}
+    </div>
+  ))}
+</div>
+
+<style>
+/* --u is one Figma pixel of the 1280px panel */
+.scene { --u: calc(100cqw / 1280); display: flex; align-items: center; justify-content: space-between; padding-inline: calc(var(--u) * 69) calc(var(--u) * 71); min-height: calc(var(--u) * 450); color: #111114; line-height: 1.5; }
+.mock { display: flex; flex-direction: column; gap: calc(var(--u) * 12); border: calc(var(--u) * 1) solid #e4e4e7; border-radius: calc(var(--u) * 14); background: #fff; padding: calc(var(--u) * 16); filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 2) #82828240); }
+.left, .right { width: calc(var(--u) * 280); }
+.middle { width: calc(var(--u) * 470); gap: calc(var(--u) * 16); border-radius: calc(var(--u) * 16); padding: calc(var(--u) * 23); }
+.left { position: relative; top: calc(var(--u) * -23); }
+.right { position: relative; top: calc(var(--u) * 34); }
+.head { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--u) * 8); }
+.title { font-size: calc(var(--u) * 13); font-weight: 600; line-height: 1.6; }
+.middle .title { font-size: calc(var(--u) * 15); line-height: 1.73; }
+.sub { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: calc(var(--u) * 12); color: #71717a; }
+.chip { display: inline-flex; flex: none; align-items: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 3) calc(var(--u) * 8); border: calc(var(--u) * 1) solid var(--color-border); border-radius: calc(var(--u) * 7); background: #fafafa; font-size: calc(var(--u) * 11); font-weight: 500; line-height: 1.64; color: #27272a; }
+.chip img { width: calc(var(--u) * 12); }
+.rows li { display: flex; align-items: center; gap: calc(var(--u) * 10); padding-block: calc(var(--u) * 7); }
+.rows li + li, .facts li { border-top: calc(var(--u) * 1) solid #e4e4e7; }
+.tile { display: grid; place-items: center; width: calc(var(--u) * 28); aspect-ratio: 1; border: calc(var(--u) * 0.5) solid var(--color-border); border-radius: calc(var(--u) * 8); background: #f4f4f5; }
+.tile img { width: calc(var(--u) * 14); }
+.grow { display: grid; flex: 1; font-size: calc(var(--u) * 11); line-height: 1.64; color: #71717a; }
+.grow b { font-size: calc(var(--u) * 12.5); font-weight: 500; line-height: 1.6; color: #111114; }
+.end { width: calc(var(--u) * 16); }
+.metrics li { display: grid; gap: calc(var(--u) * 6); padding-block: calc(var(--u) * 10); }
+.metrics p { display: flex; justify-content: space-between; font-size: calc(var(--u) * 14); font-weight: 500; color: #27272a; }
+.metrics p span + span { font-size: calc(var(--u) * 12.5); color: #111114; }
+.meter { display: block; height: calc(var(--u) * 4); overflow: hidden; border-radius: calc(var(--u) * 2); background: #ececee; }
+.meter i { display: block; height: 100%; border-radius: inherit; background: var(--color-accent); transform-origin: left; }
+.right .metrics p, .left .metrics p { font-size: calc(var(--u) * 12); color: var(--color-foreground); }
+.facts li { display: flex; justify-content: space-between; padding-top: calc(var(--u) * 11); font-size: calc(var(--u) * 12); color: #71717a; }
+.facts li + li { margin-top: calc(var(--u) * 8); }
+.facts b { display: flex; align-items: center; gap: calc(var(--u) * 6); font-weight: 500; color: #111114; }
+.facts .loss { width: calc(var(--u) * 44); height: calc(var(--u) * 14); }
+.facts .lock { width: calc(var(--u) * 13); }
+.team { display: flex; justify-content: space-between; align-items: center; border-top: calc(var(--u) * 1) solid #e4e4e7; padding-top: calc(var(--u) * 17); font-size: calc(var(--u) * 12); color: #71717a; }
+.team b { font-weight: 500; color: var(--color-foreground); }
+.faces { display: flex; }
+.faces img { width: calc(var(--u) * 24); }
+.faces img + img { margin-left: calc(var(--u) * -8); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 6); font-size: calc(var(--u) * 12); font-weight: 500; text-align: center; }
+.actions span { padding: calc(var(--u) * 5); border: calc(var(--u) * 1) solid #e4e4e7; border-radius: calc(var(--u) * 7); }
+.actions span:first-child { border-color: var(--color-foreground); background: var(--color-foreground); color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .spin { animation: turn 1.4s linear infinite; }
+  @keyframes turn { to { rotate: 360deg; } }
+}
+/* inside a phone or tablet tab: cards stack at their design size */
+@container (max-width: 40rem) {
+  .scene { --u: 0.0625rem; flex-direction: column; gap: 0.75rem; padding: 1rem 0.75rem; min-height: 0; }
+  .scene .mock { top: 0; width: 100%; max-width: 29.375rem; }
+}
+</style>

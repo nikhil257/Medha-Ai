@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 1249187479">
+<rect x="0.5" y="0.5" width="51" height="51" rx="25.5" fill="#FECCA9"/>
+<rect x="0.5" y="0.5" width="51" height="51" rx="25.5" stroke="url(#paint0_linear_162_23117)"/>
+<path id="Union" d="M26 14C26 17.974 37.9996 20.4675 38 25.5322C38 31.3764 28.3297 33.2467 26.9316 38C26.4657 30.6754 34.5049 32.0777 34.5049 25.5322C34.5046 21.8702 28.0971 21.4026 26 17.8184C23.9029 21.4026 17.4954 21.8702 17.4951 25.5322C17.4951 32.0777 25.5343 30.6754 25.0684 38C23.6703 33.2467 14 31.3764 14 25.5322C14.0004 20.4675 26 17.974 26 14ZM26.2305 22.4072C31.4313 22.3253 33.991 26.7383 30.584 29.0049C29.7547 29.5564 28.6748 29.3787 27.8359 28.8418C26.8445 28.2073 25.5875 28.1594 24.5508 28.7168L24.2568 28.874C23.2904 29.3936 22.0909 29.5436 21.2188 28.8779C18.2261 26.5929 20.3888 22.4072 26.2305 22.4072Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_162_23117" x1="26" y1="0" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.12"/>
+<stop offset="1" stop-opacity="0.12"/>
+</linearGradient>
+</defs>
+</svg>

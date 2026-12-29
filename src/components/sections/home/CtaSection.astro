@@ -1,0 +1,55 @@
+---
+import Container from '../../ui/Container.astro';
+
+const action = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
+---
+
+<section class="cta bg-white py-14 large:py-20">
+  <Container>
+    <div class="panel">
+      <img class="wave one" src="/images/cta/wave.svg" alt="" width="792" height="820" loading="lazy" />
+      <img class="wave two" src="/images/cta/wave.svg" alt="" width="792" height="820" loading="lazy" />
+
+      <div fd-animate="fade-up" class="relative flex w-full flex-col items-center gap-4 text-center text-white">
+        <img src="/images/cta/mark.svg" alt="" width="35" height="36" />
+        <h2 class="title">Put Intelligence To Work<br /> Across Your Enterprise.</h2>
+        <p class="max-w-[26.375rem]">Start free in minutes, or book a 30-minute demo and see Medha working on your own data.</p>
+
+        <form id="cta-form" method="post" action={action}>
+          <label class="sr-only" for="cta-email">Work email</label>
+          <input id="cta-email" name="email" type="email" autocomplete="email" placeholder="Your work email.." required />
+          <button type="submit" class="button button-dark">
+            Get Started <img src="/images/cta/arrow.svg" alt="" width="16" height="16" />
+          </button>
+        </form>
+        <p id="cta-status" class="text-sm" role="status"></p>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  // Same rule as the contact form: with no endpoint, say so instead of losing the address.
+  const form = document.getElementById('cta-form') as HTMLFormElement | null;
+  const status = document.getElementById('cta-status');
+  form?.addEventListener('submit', (event) => {
+    if (!form.getAttribute('action')) {
+      event.preventDefault();
+      if (status) status.textContent = 'Sign-up is not connected yet.';
+    }
+  });
+</script>
+
+<style>
+.panel { position: relative; display: grid; place-items: center; overflow: hidden; min-height: 31.25rem; padding: 3rem 1.25rem; border-radius: 0.75rem; background: url('/images/cta/panel.svg') center / 100% 100%; }
+.wave { position: absolute; width: 61.8%; min-width: 24rem; max-width: none; pointer-events: none; }
+.wave.one { left: 68.3%; top: -4.25rem; }
+.wave.two { left: -31.4%; top: -27.375rem; }
+.title { font-size: clamp(2rem, 0.9rem + 3vw, 3.25rem); line-height: 1.1538; letter-spacing: -0.125rem; color: inherit; }
+@media (max-width: 39.99rem) { .title br { display: none; } }
+form { display: flex; align-items: center; gap: 0.5rem; width: 100%; max-width: 25rem; margin-top: 1.5rem; padding: 0.375rem 0.375rem 0.375rem 1rem; border: 0.0625rem solid var(--color-border); border-radius: 100rem; background: #fff; }
+form:focus-within { outline: 0.125rem solid var(--color-accent); outline-offset: 0.125rem; }
+input { flex: 1; width: 0; min-width: 0; border: 0; background: transparent; outline: 0; line-height: 1.5; color: var(--color-foreground); }
+input::placeholder { color: #767676; }
+form button { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.5rem 0.75rem; font-size: 0.875rem; }
+</style>

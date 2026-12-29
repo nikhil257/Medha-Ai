@@ -1,0 +1,171 @@
+---
+/* One mock product card inside the Products panel. Only "router" is in Figma; the other four are ours, in the same style. */
+interface Props {
+  kind: 'router' | 'agents' | 'automation' | 'knowledge' | 'infra';
+}
+const { kind } = Astro.props;
+
+const head = {
+  router: ['Model router', 'model: auto'],
+  agents: ['Support agent', 'ask first: on'],
+  automation: ['Invoice workflow', 'trigger: new invoice'],
+  knowledge: ['Company knowledge', 'sources: 3'],
+  infra: ['Infrastructure', 'data egress: none'],
+}[kind];
+const models = [
+  ['medha-pro', 'Long context, deep reasoning', 96, '1.9 s'],
+  ['medha-lite', 'Fast, lowest cost', 34, '0.3 s'],
+  ['acme-support-v3', 'Fine-tuned on your tickets', 58, '0.6 s'],
+] as const;
+const lists = {
+  agents: [
+    ['Read the ticket and order history', 'Done'],
+    ['Checked delivery status with the carrier', 'Done'],
+    ['Drafted a $20 credit to the customer', 'Done'],
+    ['Waiting for your approval', 'Ask'],
+  ],
+  automation: [
+    ['Extract fields from the invoice', 'Done'],
+    ['Match it to the purchase order', 'Done'],
+    ['Finance approves anything over $10,000', 'Ask'],
+    ['Post to the ledger', 'Next'],
+  ],
+};
+const sources = [['Vendor policy.pdf', 'Section 4.2'], ['Master agreement.docx', 'Clause 11'], ['Legal wiki', 'Notice periods']];
+const clusters = [['gpu-cluster-a', 'Inference', 72], ['gpu-cluster-b', 'Fine-tuning', 48], ['gpu-cluster-c', 'Evaluations', 23]] as const;
+const icon = (name: string) => `/images/products/${name}.svg`;
+---
+
+<div class="demo">
+  <div class="head rise">
+    <p><img src={icon('mark')} alt="" width="20" height="20" />{head[0]}</p>
+    <span class="mono chip">{head[1]}</span>
+  </div>
+  <div class="body">
+    {kind === 'router' && (
+      <>
+        <div class="seg rise">
+          {[['file', 'Summarise a contract'], ['tag', 'Sort 2,000 emails'], ['pen', 'Reply in our voice']].map(([name, label], i) => (
+            <span class:list={{ on: i === 0 }}><img src={icon(name!)} alt="" width="14" height="14" />{label}</span>
+          ))}
+        </div>
+        <div class="rise">
+          <p class="caption table-head"><span>Model</span><span class="wide">Fit for this task</span><span>Speed</span></p>
+          <ul class="box">
+            {models.map(([name, note, fit, speed], i) => (
+              <li class:list={['row', { on: i === 0 }]}>
+                <div class="grow">
+                  <p class="mono name">{name}{i === 0 && <span class="badge">Routed</span>}</p>
+                  <p class="note">{note}</p>
+                </div>
+                <span class="meter wide"><i style={`width:${fit}%;background:${i === 0 ? 'var(--color-accent)' : '#fecdab'}`}></i></span>
+                <span class="mono">{fit}</span>
+                <span class="mono">{speed}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="rise">
+          <p class="caption">Output</p>
+          <p class="box answer">Three-year term from 1 Feb that renews automatically unless cancelled 90 days ahead. Liability is capped at 12 months of fees. One risk: the vendor can raise prices with 30 days of notice.</p>
+        </div>
+        <div class="foot rise">
+          <p class="mono">Routed to medha-pro · <b>1.9 s</b> · <b>$0.012</b></p>
+          <span class="btn"><img src={icon('again')} alt="" width="14" height="14" />Run again</span>
+        </div>
+      </>
+    )}
+
+    {(kind === 'agents' || kind === 'automation') && (
+      <>
+        <p class="box answer rise">{kind === 'agents' ? 'A customer says their order arrived late. Sort it out.' : 'When an invoice arrives, check it and pay it.'}</p>
+        <ul class="box">
+          {lists[kind].map(([label, state]) => (
+            <li class="row rise"><span class="grow">{label}</span><span class:list={['state', state!.toLowerCase()]}>{state}</span></li>
+          ))}
+        </ul>
+        <div class="foot rise">
+          <p class="mono">{kind === 'agents' ? '4 steps · every one logged' : 'Runs on every new invoice'}</p>
+          <span class="actions"><span class="btn dark">Approve</span><span class="btn">Review</span></span>
+        </div>
+      </>
+    )}
+
+    {kind === 'knowledge' && (
+      <>
+        <p class="box answer rise">What is our notice period for vendor contracts?</p>
+        <div class="rise">
+          <p class="caption">Answer</p>
+          <p class="box answer">90 days before the renewal date for contracts above $50,000, and 30 days for the rest. <sup>1</sup> <sup>2</sup></p>
+        </div>
+        <ul class="box">
+          {sources.map(([name, where], i) => (
+            <li class="row rise"><span class="mono">{i + 1}</span><span class="grow">{name}</span><span class="note">{where}</span></li>
+          ))}
+        </ul>
+        <div class="foot rise"><p class="mono">Only shows what you can access</p></div>
+      </>
+    )}
+
+    {kind === 'infra' && (
+      <>
+        <div class="seg rise"><span class="on">Your VPC</span><span>On-premises</span><span>Air-gapped</span></div>
+        <ul class="box">
+          {clusters.map(([name, job, load]) => (
+            <li class="row rise">
+              <div class="grow"><p class="mono name">{name}</p><p class="note">{job}</p></div>
+              <span class="meter"><i style={`width:${load}%;background:var(--color-accent)`}></i></span>
+              <span class="mono">{load}%</span>
+            </li>
+          ))}
+        </ul>
+        <div class="foot rise"><p class="mono">Same controls everywhere</p></div>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .demo { width: 100%; max-width: 37.5rem; overflow: hidden; border: 0.0625rem solid #e4e4e7; border-radius: 1rem; background: #fff; box-shadow: 0 0.25rem 0.5rem #8282821f; font-size: 0.8125rem; line-height: 1.3; color: #111114; }
+  img { flex: none; }
+  .mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 0.75rem; }
+  .head, .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+  .head { padding: 0.8125rem 1rem 0.8125rem 1.125rem; border-bottom: 0.0625rem solid #e4e4e7; }
+  .head p { display: flex; align-items: center; gap: 0.5625rem; font-size: 1rem; font-weight: 500; }
+  .chip { padding: 0.1875rem 0.5rem; border: 0.0625rem solid #e4e4e7; border-radius: 0.375rem; background: #fafafa; color: #52525b; }
+  .body { display: grid; gap: 1rem; padding: 1.25rem; }
+  .seg { display: flex; flex-wrap: wrap; justify-self: start; gap: 0.125rem; padding: 0.1875rem; border-radius: 0.625rem; background: #f4f4f5; font-weight: 500; color: #52525b; }
+  .seg span { display: flex; align-items: center; gap: 0.4375rem; padding: 0.4375rem 0.75rem; border: 0.0625rem solid transparent; border-radius: 0.4375rem; }
+  .seg .on { border-color: #e4e4e7; background: #fff; color: #111114; box-shadow: 0 0.0625rem 0.125rem #11111414; }
+  .caption { margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 500; color: #a1a1aa; }
+  .table-head { display: grid; grid-template-columns: 1fr 13.875rem 2.5rem; gap: 0.75rem; padding-inline: 0.875rem; }
+  .table-head :last-child { text-align: right; }
+  .box { overflow: hidden; border: 0.0625rem solid #e4e4e7; border-radius: 0.75rem; }
+  .answer { padding: 0.8125rem 0.9375rem; background: #fafafa; font-size: 0.90625rem; line-height: 1.55; color: #27272a; }
+  .row { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0.875rem; }
+  .row + .row { border-top: 0.0625rem solid #e4e4e7; }
+  .row.on { background: #fafafa; }
+  .grow { flex: 1; min-width: 0; }
+  .name { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 500; }
+  .note { font-size: 0.75rem; color: #71717a; }
+  .badge { font-family: var(--font-body); font-size: 0.6875rem; padding: 0.125rem 0.4375rem; border-radius: 0.3125rem; }
+  .meter { flex: 0 1 11.625rem; min-width: 3rem; height: 0.375rem; overflow: hidden; border-radius: 1rem; background: #ececee; }
+  .meter i { display: block; height: 100%; border-radius: inherit; transform-origin: left; }
+  .foot { padding-top: 0.875rem; border-top: 0.0625rem solid #e4e4e7; color: #71717a; }
+  .foot b { font-weight: 500; color: var(--color-foreground); }
+  .btn { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.5rem 0.75rem; border: 0.0625rem solid #e4e4e7; border-radius: 0.5rem; font-size: 0.75rem; font-weight: 500; line-height: 1; color: #111114; }
+  .btn.dark { border-color: var(--color-foreground); background: var(--color-foreground); color: #fff; }
+  .actions { display: flex; gap: 0.375rem; }
+  .state { padding: 0.125rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 500; }
+  .state.done { background: #e6f4eb; color: #23843e; }
+  .state.ask { background: #fff6e0; color: #96690a; }
+  .state.next { background: #f4f4f5; color: #71717a; }
+  sup { color: var(--color-accent); font-weight: 500; }
+
+  /* narrow panel: drop the bar column of the model table */
+  @container (max-width: 30rem) {
+    .wide { display: none; }
+    .table-head { grid-template-columns: 1fr 2.5rem; }
+    .body { padding: 0.875rem; }
+  }
+</style>

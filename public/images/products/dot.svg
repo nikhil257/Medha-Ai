@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Circle">
+<path id="Vector" d="M14.5 8C14.5 9.28558 14.1188 10.5423 13.4046 11.6112C12.6903 12.6801 11.6752 13.5132 10.4874 14.0052C9.29973 14.4972 7.99279 14.6259 6.73192 14.3751C5.47104 14.1243 4.31285 13.5052 3.40381 12.5962C2.49477 11.6872 1.8757 10.529 1.6249 9.26809C1.37409 8.00721 1.50282 6.70028 1.99479 5.51256C2.48676 4.32484 3.31988 3.30968 4.3888 2.59545C5.45772 1.88122 6.71442 1.5 8 1.5C9.72325 1.50215 11.3753 2.18766 12.5938 3.40618C13.8123 4.6247 14.4979 6.27675 14.5 8Z" fill="url(#paint0_radial_161_21107)"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_161_21107" cx="0" cy="0" r="1" gradientTransform="matrix(-14.5076 -39.4117 16.6866 -15.7246 18.1156 40.9117)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.58113" stop-color="white"/>
+<stop offset="0.689502" stop-color="#FECCA9"/>
+<stop offset="0.803127" stop-color="#C1A6FF"/>
+<stop offset="0.89534" stop-color="#95A2EF"/>
+<stop offset="0.955887" stop-color="#79BBF1"/>
+<stop offset="1" stop-color="#38A5FE"/>
+</radialGradient>
+</defs>
+</svg>

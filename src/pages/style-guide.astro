@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/layout/Navbar.astro';
+import Container from '../components/ui/Container.astro';
+import Button from '../components/ui/Button.astro';
+
+const colors = ['background', 'surface', 'surface-soft', 'foreground', 'muted', 'muted-light', 'placeholder', 'faint', 'border', 'accent', 'success', 'wordmark'];
+const type = [
+  ['heading-h1', 'H1 · Roboto Serif 64/73, -1px'],
+  ['heading-h2', 'H2 · Roboto Serif 52/60, -2px'],
+  ['heading-h3', 'H3 · Roboto Serif 48/52, -2px'],
+  ['heading-h4', 'H4 · Geist Medium 24/30'],
+  ['heading-h5', 'H5 · Geist Medium 20/24'],
+  ['heading-h6', 'H6 · Geist Medium 16/24'],
+  ['text-body', 'Body · Geist 16/24'],
+  ['text-medium', 'Medium · Geist 15/24'],
+  ['text-small', 'Small · Geist 14/20'],
+  ['eyebrow', 'Eyebrow · Geist 14/16, +1px'],
+  ['label-caps', 'Caps label · Geist 15/24, +1px'],
+];
+const sizes = ['small', 'medium', 'large', 'xlarge'] as const;
+---
+
+<Layout title="Style guide - Medha AI" noindex>
+  <Navbar />
+  <main class="section-padding">
+    <Container class="space-y-16">
+      <h1 class="heading-h1">Style <span class="text-gradient">guide</span></h1>
+
+      <section class="space-y-6">
+        <h2 class="heading-h4">Colours</h2>
+        <ul class="grid grid-cols-2 gap-4 small:grid-cols-4 large:grid-cols-6">
+          {colors.map((name) => (
+            <li class="card p-3!">
+              <div class="aspect-video rounded-lg border border-border" style={`background:var(--color-${name})`} />
+              <p class="text-small pt-2">{name}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="flex flex-wrap gap-4">
+          <div class="rounded-card p-6 text-white" style="background:var(--gradient-brand)">gradient-brand</div>
+          <div class="rounded-card p-6" style="background:var(--gradient-warm)">gradient-warm</div>
+        </div>
+      </section>
+
+      <section class="space-y-6">
+        <h2 class="heading-h4">Typography</h2>
+        {type.map(([cls, label]) => (
+          <div class="border-b border-border pb-4">
+            <p class="text-small text-muted">{label}</p>
+            <p class={cls}>Start free. Scale when you're ready.</p>
+          </div>
+        ))}
+      </section>
+
+      <section class="space-y-6">
+        <h2 class="heading-h4">Buttons, badge, chip</h2>
+        <div class="flex flex-wrap items-center gap-4">
+          <Button text="Start Build Free" link="#" arrow />
+          <Button text="Talk to Our Team" link="#" variant="light" />
+          <Button text="Log In" />
+          <span class="badge">MOST POPULAR</span>
+          <span class="chip">Do you train on our data?</span>
+        </div>
+      </section>
+
+      <section class="space-y-6">
+        <h2 class="heading-h4">Form fields</h2>
+        <form class="grid max-w-[25rem] gap-4" onsubmit="return false">
+          <label class="grid gap-1">Work email<input class="input-field" type="email" placeholder="Your work email.." /></label>
+          <label class="grid gap-1">Message<textarea class="input-field" placeholder="Ask anything..."></textarea></label>
+        </form>
+      </section>
+
+      <section class="space-y-6">
+        <h2 class="heading-h4">Cards, radius, containers</h2>
+        <div class="card max-w-[25rem]">
+          <h3 class="heading-h5">Card</h3>
+          <p class="text-medium pt-2 text-muted">12px radius, 24px padding, 1px border.</p>
+        </div>
+        {sizes.map((size) => <Container size={size} padded={false} class="rounded-lg bg-surface py-3 text-center text-small">container-{size}</Container>)}
+      </section>
+    </Container>
+  </main>
+</Layout>

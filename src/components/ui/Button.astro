@@ -1,0 +1,18 @@
+---
+interface Props {
+  text: string;
+  link?: string;
+  variant?: 'dark' | 'light';
+  type?: 'button' | 'submit';
+  arrow?: boolean;
+  class?: string;
+}
+
+const { text, link, variant = 'dark', type = 'button', arrow = false, class: className } = Astro.props;
+const Tag = link ? 'a' : 'button';
+---
+
+<Tag href={link} type={link ? undefined : type} class:list={['button', `button-${variant}`, className]}>
+  {text}
+  {arrow && <img src="/images/icons/arrow-right.svg" alt="" width="16" height="16" class={variant === 'light' ? 'invert' : undefined} />}
+</Tag>
