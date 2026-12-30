@@ -81,6 +81,8 @@ const src = (name: string) => `/images/how/${name}.svg`;
 /* --u is one Figma pixel of the 1280px panel */
 .scene { --u: calc(100cqw / 1280); display: flex; align-items: center; justify-content: space-between; padding-inline: calc(var(--u) * 69) calc(var(--u) * 71); min-height: calc(var(--u) * 450); color: #111114; line-height: 1.5; }
 .mock { display: flex; flex-direction: column; gap: calc(var(--u) * 12); border: calc(var(--u) * 1) solid #e4e4e7; border-radius: calc(var(--u) * 14); background: #fff; padding: calc(var(--u) * 16); filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 2) #82828240); }
+/* glass frame around each card */
+.mock { box-shadow: 0 0 0 calc(var(--u) * 7) #ffffff40, 0 0 0 calc(var(--u) * 8) #ffffffb3; }
 .left, .right { width: calc(var(--u) * 280); }
 .middle { width: calc(var(--u) * 470); gap: calc(var(--u) * 16); border-radius: calc(var(--u) * 16); padding: calc(var(--u) * 23); }
 .left { position: relative; top: calc(var(--u) * -23); }
@@ -123,7 +125,7 @@ const src = (name: string) => `/images/how/${name}.svg`;
 }
 /* inside a phone or tablet tab: cards stack at their design size */
 @container (max-width: 40rem) {
-  .scene { --u: 0.0625rem; flex-direction: column; gap: 0.75rem; padding: 1rem 0.75rem; min-height: 0; }
+  .scene { --u: 0.0625rem; flex-direction: column; gap: 1.5rem; padding: 1rem 0.75rem; min-height: 0; }
   .scene .mock { top: 0; width: 100%; max-width: 29.375rem; }
 }
 </style>

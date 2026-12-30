@@ -32,6 +32,7 @@ export function initAutoTabs(section: HTMLElement) {
     active = index;
     tabs.forEach((tab, i) => {
       tab.toggleAttribute('data-open', i === index);
+      tab.toggleAttribute('data-done', i < index);
       tab.querySelector('button')!.setAttribute('aria-expanded', String(i === index));
     });
     slides.forEach((slide, i) => {
