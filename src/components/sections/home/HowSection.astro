@@ -118,7 +118,7 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
 .dots { position: absolute; width: 40%; height: 75%; pointer-events: none; background: radial-gradient(circle, #fff8 30%, transparent 36%) 0 0 / 1.1cqw 1.1cqw; mask-image: radial-gradient(closest-side, #000 30%, transparent); }
 .dots.one { left: 3%; top: -20%; }
 .dots.two { right: -4%; bottom: -15%; }
-.tabs-slide { display: grid; align-content: center; opacity: 0; transition: opacity 0.6s ease, visibility 0.6s; }
+.tabs-slide { display: grid; align-content: center; opacity: 0; transition: opacity 1s ease-in-out, visibility 1s; }
 .tabs-slide[data-active] { opacity: 1; }
 
 .step { display: flex; flex-direction: column; padding: 1.5rem; cursor: pointer; }
@@ -144,8 +144,13 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
   .step[data-open] .track::after { animation: tip 8s linear forwards paused; }
   :global(.how[data-playing]) .step[data-open] .track::after { animation-play-state: running; }
   @keyframes tip { 0%, 94% { border-left-color: #606060; } 100% { border-left-color: #fff; } }
+  /* slower than the shared tab timing: the old cards fade away, then the new ones drift in */
+  :global(.how[data-seen] .tabs-slide[data-active] .rise) { animation-duration: 1.4s; animation-delay: 0.4s; }
+  :global(.how[data-seen] .tabs-slide[data-active] .rise:nth-child(2)) { animation-delay: 0.65s; }
+  :global(.how[data-seen] .tabs-slide[data-active] .rise:nth-child(3)) { animation-delay: 0.9s; }
+  :global(.how[data-seen] .tabs-slide[data-active] .meter i) { animation-duration: 1.6s; animation-delay: 1s; }
   /* on phones the panel moves into the open tab */
-  :global(.how [data-slot] .panel) { animation: panel-in 0.6s ease; }
+  :global(.how [data-slot] .panel) { animation: panel-in 1s ease; }
   @keyframes -global-panel-in { from { opacity: 0; } }
 }
 @media (max-width: 61.99rem) {
