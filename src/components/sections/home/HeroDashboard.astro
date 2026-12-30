@@ -110,8 +110,9 @@ const icon = (name: string) => `/images/hero/${name}.svg`;
                   {['2.000', '1.500', '1.000', '500', '0'].map((label) => <p class="line">{label}</p>)}
                   <div class="bars">
                     {columns.map((size, c) => (
-                      <div class="bar" style={`--c:${c}`}>
-                        {Array.from({ length: size }, (_, i) => <i class={team(i)}></i>)}
+                      <div class="bar" style={`--c:${c};--n:${size}`}>
+                        {/* always the tallest bar's worth (23); the height shows the first --n */}
+                        {Array.from({ length: 23 }, (_, i) => <i class={team(i)}></i>)}
                       </div>
                     ))}
                   </div>
@@ -173,17 +174,11 @@ const icon = (name: string) => `/images/hero/${name}.svg`;
 
     // Live feed: every few seconds the hours shift left and a new "Now" column arrives.
     if (!still) {
-      let heights = bars.map((bar) => bar.children.length);
+      let heights = bars.map((bar) => Number(bar.style.getPropertyValue('--n')));
       setInterval(() => {
         if (!visible || document.hidden) return;
         heights = [...heights.slice(1), 11 + Math.floor(Math.random() * 13)];
-        bars.forEach((bar, i) => {
-          const size = heights[i]!;
-          while (bar.children.length > size) bar.lastElementChild!.remove();
-          while (bar.children.length < size) bar.append(bar.lastElementChild!.cloneNode());
-          // cloned segments keep the scoping attribute; recolour by position from the top
-          Array.from(bar.children).forEach((segment, n) => (segment.className = n < 4 ? 'it' : n < 9 ? 'finance' : 'support'));
-        });
+        bars.forEach((bar, i) => bar.style.setProperty('--n', String(heights[i])));
       }, 2500);
     }
   }
@@ -294,8 +289,8 @@ b { font-weight: 500; color: var(--color-foreground); }
 .line { display: flex; align-items: center; gap: calc(var(--u) * 7); align-self: start; line-height: 1; }
 .line::after { content: ''; flex: 1; border-top: calc(var(--u) * 0.87) dashed var(--color-border); }
 .bars { position: absolute; left: calc(var(--u) * 46); right: calc(var(--u) * 14); bottom: calc(var(--u) * 35); display: flex; align-items: flex-end; gap: calc(var(--u) * 2); }
-.bar { flex: 1; display: flex; flex-direction: column; gap: calc(var(--u) * 1.75); }
-.bar i { height: calc(var(--u) * 3.5); border-radius: calc(var(--u) * 2); }
+.bar { flex: 1; display: flex; flex-direction: column; gap: calc(var(--u) * 1.75); height: calc(var(--u) * (var(--n) * 5.25 - 1.75)); overflow: hidden; }
+.bar i { flex: none; height: calc(var(--u) * 3.5); border-radius: calc(var(--u) * 2); }
 .hours { position: absolute; left: calc(var(--u) * 105); right: calc(var(--u) * 14); bottom: calc(var(--u) * 14); display: flex; justify-content: space-between; }
 
 .approvals { display: grid; gap: calc(var(--u) * 8); padding-bottom: calc(var(--u) * 8); }
@@ -323,7 +318,7 @@ b { font-weight: 500; color: var(--color-foreground); }
 @media (prefers-reduced-motion: no-preference) {
   [data-rise] { opacity: 0; translate: 0 calc(var(--u) * 14); transition: opacity 0.7s ease, translate 0.7s ease; transition-delay: calc(var(--i) * 0.09s); }
   .in [data-rise] { opacity: 1; translate: 0; }
-  .bar { clip-path: inset(100% 0 0); transition: clip-path 0.9s ease; transition-delay: calc(0.5s + var(--c) * 0.04s); }
+  .bar { clip-path: inset(100% 0 0); transition: clip-path 0.9s ease calc(0.5s + var(--c) * 0.025s), height 1.2s ease-in-out calc(var(--c) * 0.02s); }
   .in .bar { clip-path: inset(0); }
 }
 
