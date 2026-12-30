@@ -28,7 +28,7 @@ const navItems = [
   </div>
 
   <div id="nav-bar" class="padding-global relative flex items-center justify-between gap-4 py-3">
-    <div class="medium:flex-1"><Logo /></div>
+    <div class="flex medium:flex-1"><Logo /></div>
 
     <nav aria-label="Main" class="flex items-center gap-5 text-[0.9375rem] leading-[1.0667] max-large:hidden">
       {
@@ -54,12 +54,10 @@ const navItems = [
   <!-- a modal dialog gives the focus trap and Escape to close -->
   <dialog id="mobile-menu" class="menu" aria-label="Menu" data-lenis-prevent>
     <div class="padding-global flex items-center justify-between gap-4 py-3">
-      <Logo />
-      <form method="dialog">
-        <button class="icon-button" aria-label="Close menu" autofocus>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-        </button>
-      </form>
+      <div class="flex medium:flex-1"><Logo /></div>
+      <button type="button" id="menu-close" class="icon-button" aria-label="Close menu" autofocus>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
     </div>
 
     <nav aria-label="Mobile" class="padding-global flex flex-1 flex-col gap-1 pt-2 pb-6">
@@ -78,6 +76,24 @@ const navItems = [
   const menu = document.getElementById('mobile-menu') as HTMLDialogElement | null;
   const scroll = window as Window & { lenisCustomStop?: () => void; lenisCustomStart?: () => void };
 
+  // animated in script: CSS cannot animate a closing dialog in every browser
+  const slide = (opening: boolean) => {
+    const frames = [{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, clipPath: 'inset(0 0 0% 0)' }];
+    const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450;
+    return menu!.animate(opening ? frames : frames.reverse(), { duration, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', fill: opening ? 'none' : 'forwards' });
+  };
+  let closing = false;
+  const shut = () => {
+    if (!menu?.open || closing) return;
+    closing = true;
+    const out = slide(false);
+    out.finished.then(() => {
+      menu.close();
+      out.cancel();
+      closing = false;
+    });
+  };
+
   toggle?.addEventListener('click', () => {
     if (!menu || !bar) return;
     // starts at the nav bar, so the announcement stays visible above it
@@ -85,6 +101,7 @@ const navItems = [
     // locking scroll removes the scrollbar; pad by its width so nothing moves sideways
     const gap = `${window.innerWidth - document.documentElement.clientWidth}px`;
     menu.showModal();
+    slide(true);
     scroll.lenisCustomStop?.();
     document.documentElement.style.paddingRight = menu.style.paddingRight = gap;
   });
@@ -92,16 +109,17 @@ const navItems = [
     scroll.lenisCustomStart?.();
     document.documentElement.style.paddingRight = '';
   });
-  menu?.addEventListener('click', (e) => (e.target as Element).closest('a') && menu.close());
+  menu?.addEventListener('click', (e) => (e.target as Element).closest('a, #menu-close') && shut());
+  menu?.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    shut();
+  });
   window.matchMedia('(min-width: 75rem)').addEventListener('change', (e) => e.matches && menu?.close());
 </script>
 
 <style>
 .icon-button { display: grid; place-items: center; padding: 0.5rem; border: 0.0625rem solid var(--color-border); border-radius: 50%; background: #fff; cursor: pointer; }
-.menu { width: 100%; max-width: none; height: calc(100dvh - var(--top, 0px)); max-height: none; margin: var(--top, 0px) 0 0; padding: 0; border: 0; overflow-y: auto; background: #fff; color: inherit; opacity: 0; clip-path: inset(0 0 100% 0);
-  transition: opacity 0.4s ease, clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1), display 0.5s allow-discrete, overlay 0.5s allow-discrete; }
-.menu[open] { display: flex; flex-direction: column; opacity: 1; clip-path: inset(0); }
-@starting-style { .menu[open] { opacity: 0; clip-path: inset(0 0 100% 0); } }
+.menu { width: 100%; max-width: none; height: calc(100dvh - var(--top, 0px)); max-height: none; margin: var(--top, 0px) 0 0; padding: 0; border: 0; overflow-y: auto; background: #fff; color: inherit; }
+.menu[open] { display: flex; flex-direction: column; }
 .menu::backdrop { background: transparent; }
-@media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
 </style>
