@@ -1,0 +1,18 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+---
+
+<section id="story" class="bg-white py-14 large:py-25">
+  <Container class="grid gap-8 medium:grid-cols-2 medium:gap-20">
+    <div fd-parent class="flex flex-col items-start gap-4">
+      <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">Our Story</Eyebrow>
+      <h2 fd-animate="heading-anime" class="heading-h3 text-[#191d4a]">Intelligence has always been there.</h2>
+    </div>
+    <div fd-parent class="flex flex-col gap-4 text-muted">
+      <p class="text-xl leading-[1.45] text-[#191d4a]">Every organisation holds years of knowledge in its documents, systems and people. Yet a single customer question can still send a team searching through all three.</p>
+      <p>Medha began with a question. What if the people doing the work could draw on everything their organisation knows, right when they need it?</p>
+      <p>We’re building a platform where an agent can find the relevant policy, check the facts and prepare the next step. People decide what it can do on its own and when it needs to ask.</p>
+    </div>
+  </Container>
+</section>

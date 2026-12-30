@@ -1,0 +1,103 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+
+const principles = [
+  { art: 'approve', title: 'Human intelligence first', text: 'AI can handle the groundwork. People should have the time and authority to make the decisions that matter.' },
+  { art: 'network', title: 'Knowledge belongs together', text: 'A useful answer may live across three different systems. We connect those sources while respecting who can see each one.' },
+  { art: 'shield', title: 'Privacy by design', text: 'You choose where your data lives, which models use it and who has access.' },
+  { art: 'log', title: 'Transparency at every step', text: 'Every answer should have a source and every action a record you can review.' },
+  { art: 'blocks', title: 'Built to evolve', text: 'Start with one workflow. Add new models, tools and teams as your needs change.' },
+];
+const log = [['Source found', '09.14'], ['Policy checked', '09.15'], ['Credit approved', '09.18']];
+---
+
+<section id="principles" class="bg-[#fbfbfb] py-14 large:py-25">
+  <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
+    <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">What We Believe</Eyebrow>
+    <h2 fd-animate="heading-anime" class="heading-h3 text-[#191d4a]">Five principles. One shared purpose.</h2>
+    <p class="max-w-[38.5rem] text-muted">These ideas guide what we build and how we work.</p>
+  </Container>
+
+  <Container class="mt-10 large:mt-16">
+    <ul class="cards" fd-parent>
+      {principles.map((item) => (
+        <li class="principle">
+          <h3>{item.title}</h3>
+          <p class="mt-2 text-[0.9375rem] leading-[1.5] text-muted">{item.text}</p>
+          <div class="demo" aria-hidden="true">
+            {item.art === 'approve' && (
+              <div class="sheet">
+                <p class="line"><b>Customer credit · $20</b><span class="tag">Verified</span></p>
+                <p class="line">Delivery checked against policy<img src="/images/how/check.svg" alt="" width="16" height="16" /></p>
+                <p class="line">Waiting for you<span class="approve">Approve</span></p>
+              </div>
+            )}
+            {item.art === 'network' && (
+              <div class="network">
+                <ul><li><img src="/images/how/files.svg" alt="" width="14" height="14" />Documents</li><li><img src="/images/how/cloud.svg" alt="" width="14" height="14" />Customer data</li><li><img src="/images/how/database.svg" alt="" width="14" height="14" />Team wiki</li></ul>
+                <svg viewBox="0 0 60 120" preserveAspectRatio="none"><path d="M0 16C35 16 25 60 60 60M0 60H60M0 104C35 104 25 60 60 60" /></svg>
+                <img class="mark" src="/images/brand/mark.svg" alt="" />
+                <svg class="out" viewBox="0 0 60 120" preserveAspectRatio="none"><path d="M0 60H60" /></svg>
+                <span class="answer">Answer</span>
+              </div>
+            )}
+            {item.art === 'shield' && (
+              <div class="rings">
+                <svg viewBox="0 0 64 64"><defs><linearGradient id="about-shield" x2="1" y2="1"><stop stop-color="#38a5fe" /><stop offset="0.6" stop-color="#9874f0" /><stop offset="1" stop-color="#c1a6ff" /></linearGradient></defs><path fill="url(#about-shield)" d="M32 3 56 12v17c0 15-10 26-24 32C18 55 8 44 8 29V12z" /><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m21 31 8 8 15-16" /></svg>
+              </div>
+            )}
+            {item.art === 'log' && (
+              <ol class="sheet">
+                {log.map(([what, at]) => <li class="line"><span class="flex items-center gap-2"><img src="/images/how/check.svg" alt="" width="16" height="16" />{what}</span><span class="text-muted">{at}</span></li>)}
+              </ol>
+            )}
+            {item.art === 'blocks' && (
+              <div class="blocks">{[30, 48, 66, 84, 100].map((h, i) => <i style={`height:${h}%;animation-delay:${i * 0.18}s`}></i>)}</div>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>
+
+<style>
+.cards { display: grid; gap: 1rem; }
+.principle { display: flex; flex-direction: column; overflow: hidden; padding: 1.75rem 1.75rem 0; border: 0.0625rem solid #ededed; border-radius: 1rem; background: #fff; }
+h3 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: #191d4a; }
+.demo { display: grid; place-items: center; min-height: 13rem; margin-top: auto; padding-block: 1rem; background: radial-gradient(ellipse at 50% 65%, #ece6ff, transparent 68%); font-size: 0.8125rem; line-height: 1.4; color: #191d4a; }
+.sheet { width: 100%; max-width: 19rem; padding: 0.5rem 1rem; border: 0.0625rem solid #ededed; border-radius: 0.75rem; background: #fff; box-shadow: 0 0.5rem 1.25rem #40356314; }
+.line { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.625rem; }
+.line + .line { border-top: 0.0625rem solid #f0f0f0; }
+.tag { padding: 0.125rem 0.5rem; border-radius: 0.375rem; background: #65a3581a; color: #3f7d34; font-size: 0.6875rem; }
+.approve { padding: 0.25rem 0.875rem; border-radius: 100rem; background: #191d4a; color: #fff; font-size: 0.75rem; }
+.network { display: flex; align-items: center; justify-content: center; width: 100%; }
+.network ul { display: grid; gap: 0.5rem; }
+.network li, .answer { display: flex; align-items: center; gap: 0.375rem; white-space: nowrap; padding: 0.375rem 0.625rem; border: 0.0625rem solid #ededed; border-radius: 0.5rem; background: #fff; box-shadow: 0 0.25rem 0.5rem #4035630f; }
+.network svg { flex: 0 1 4rem; min-width: 1rem; height: 7.5rem; fill: none; stroke: #b29ff5; stroke-width: 1.25; stroke-dasharray: 4 4; }
+.network .out { flex-basis: 2.5rem; }
+.network .mark { width: 2.75rem; height: auto; }
+.answer { border-color: transparent; background: #191d4a; color: #fff; }
+.rings { display: grid; place-items: center; width: 7rem; aspect-ratio: 1; border: 0.0625rem dashed #afa9f1; border-radius: 50%; box-shadow: 0 0 0 1rem #dfddff66, 0 0 0 2rem #e6efff80; }
+.rings svg { width: 3.75rem; }
+.blocks { display: flex; align-items: flex-end; gap: 0.5rem; height: 9rem; }
+.blocks i { width: 2.5rem; border-radius: 0.5rem; background: linear-gradient(160deg, #fdf9ff, #a5c4ff 55%, #b398fc); box-shadow: inset -0.5rem 0 #8d72db33; }
+@media (prefers-reduced-motion: no-preference) {
+  .network path { animation: march 1s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -8; } }
+  .rings { animation: breathe 3.2s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 0 0 1.25rem #dfddff4d, 0 0 0 2.5rem #e6efff4d; } }
+  .blocks i { animation: lift 2.8s ease-in-out infinite; }
+  @keyframes lift { 50% { translate: 0 -0.5rem; } }
+}
+@media (min-width: 48rem) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .principle:last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 62rem) {
+  .cards { grid-template-columns: repeat(6, 1fr); }
+  .principle, .principle:last-child { grid-column: span 2; }
+  .principle:nth-child(-n+2) { grid-column: span 3; }
+}
+</style>

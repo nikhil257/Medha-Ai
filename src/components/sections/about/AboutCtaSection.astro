@@ -1,0 +1,32 @@
+---
+import Container from '../../ui/Container.astro';
+import Button from '../../ui/Button.astro';
+---
+
+<section class="bg-white py-14 large:py-20">
+  <Container>
+    <div class="panel">
+      <img class="wave one" src="/images/cta/wave.svg" alt="" width="792" height="820" loading="lazy" />
+      <img class="wave two" src="/images/cta/wave.svg" alt="" width="792" height="820" loading="lazy" />
+
+      <div fd-parent class="relative flex w-full flex-col items-center gap-4 text-center text-white">
+        <img src="/images/cta/mark.svg" alt="" width="35" height="36" />
+        <h2 fd-animate="heading-anime" class="title">Help shape the future of<br /> enterprise intelligence.</h2>
+        <p>Bring Medha into your organisation or join the people building it.</p>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+          <Button text="Talk to Our Team" link="/contact" arrow class="py-2.5" />
+          <Button text="Explore Careers" link="#" variant="light" class="py-2.5" />
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+.panel { position: relative; display: grid; place-items: center; overflow: hidden; min-height: 31.25rem; padding: 3rem 1.25rem; border-radius: 0.75rem; background: url('/images/cta/panel.svg') center / 100% 100%; }
+.wave { position: absolute; width: 61.8%; min-width: 24rem; max-width: none; pointer-events: none; }
+.wave.one { left: 68.3%; top: -4.25rem; }
+.wave.two { left: -31.4%; top: -27.375rem; }
+.title { font-size: clamp(2rem, 0.9rem + 3vw, 3.25rem); line-height: 1.1538; letter-spacing: -0.125rem; color: inherit; }
+@media (max-width: 39.99rem) { .title br { display: none; } }
+</style>

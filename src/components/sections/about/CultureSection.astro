@@ -1,0 +1,85 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+
+const values = [
+  ['Stay curious', 'Ask difficult questions, explore unfamiliar territory and learn from people who see the problem differently.'],
+  ['Own the outcome', 'Follow an idea from the first sketch to release. Stay close enough to see how it works for real teams.'],
+  ['Build together', 'Share work early. Invite people from other disciplines to test your assumptions while there’s still time to change course.'],
+  ['Make it matter', 'Start with a problem someone faces every day. Measure success by what gets easier for them.'],
+];
+---
+
+<section id="culture" class="culture bg-[#fbfbfb] py-14 large:py-25">
+  <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
+    <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">Life at Medha</Eyebrow>
+    <h2 fd-animate="heading-anime" class="heading-h3 text-[#191d4a]">Good ideas can come from anywhere.</h2>
+    <p class="max-w-[32rem] text-muted">We give people room to explore, support to experiment and responsibility for what they build.</p>
+  </Container>
+
+  <Container size="large" class="mt-10 large:mt-16">
+    <ol class="timeline">
+      <li class="rail" aria-hidden="true"><span></span></li>
+      {values.map(([title, text], i) => (
+        <li class="entry">
+          <span class="node" aria-hidden="true">{`0${i + 1}`}</span>
+          <div class="slot" fd-self>
+            <div class="card">
+              <h3>{title}</h3>
+              <p class="mt-3 text-muted">{text}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const timeline = document.querySelector<HTMLElement>('.culture .timeline');
+  if (timeline && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    timeline.setAttribute('data-scrub', '');
+    // the line fills down to the middle of the screen; each number lights as the line reaches it
+    gsap.fromTo(timeline.querySelector('.rail span'), { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: timeline, start: 'top 60%', end: 'bottom 60%', scrub: 0.5 } });
+    const entries = Array.from(timeline.querySelectorAll('.entry'));
+    // only the last card reached is bright (the first one before any is)
+    const light = () => {
+      const active = entries.findLast((entry) => entry.hasAttribute('data-on')) ?? entries[0];
+      entries.forEach((entry) => entry.toggleAttribute('data-active', entry === active));
+    };
+    light();
+    entries.forEach((entry) => {
+      ScrollTrigger.create({ trigger: entry, start: 'top 60%', onEnter: () => { entry.setAttribute('data-on', ''); light(); }, onLeaveBack: () => { entry.removeAttribute('data-on'); light(); } });
+    });
+  }
+</script>
+
+<style>
+.timeline { position: relative; display: flex; flex-direction: column; gap: 1.5rem; }
+.rail { position: absolute; top: 0; bottom: 0; left: 1.25rem; width: 0.125rem; translate: -50% 0; border-radius: 1rem; background: #e6e6ee; }
+.rail span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(#38a5fe, #9874f0 45%, #c1a6ff 70%, #fecca9); transform-origin: top; }
+.entry { position: relative; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; align-items: center; }
+.node { grid-row: 1; grid-column: 1; display: grid; place-items: center; aspect-ratio: 1; border: 0.0625rem solid #e6e6ee; border-radius: 50%; background: #fff; font-size: 0.875rem; font-weight: 500; color: #191d4a; transition: background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s; }
+.timeline:not([data-scrub]) .node, .entry[data-on] .node { border-color: transparent; background: #9874f0; color: #fff; box-shadow: 0 0 0 0.375rem #9874f033; }
+.slot { grid-row: 1; grid-column: 2; }
+.card { padding: 1.5rem; border: 0.0625rem solid #ededed; border-radius: 1rem; background: #fff; box-shadow: 0 0.5rem 1.25rem #4035630a; transition: opacity 0.4s, box-shadow 0.4s; }
+.timeline[data-scrub] .entry:not([data-active]) .card { opacity: 0.3; }
+.entry[data-active] .card { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #9874f0, #c1a6ff 50%, #e9dcff) border-box; box-shadow: 0 0.5rem 1.5rem #9874f02e; }
+h3 { font-family: var(--font-heading); font-size: 1.5rem; line-height: 1.25; color: #191d4a; }
+@media (min-width: 48rem) {
+  .timeline { gap: 0; }
+  .rail { left: 50%; }
+  .entry { grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr); gap: 2.5rem; }
+  /* cards take turns left and right of the line, each starting half a step after the last */
+  .entry + .entry:not(:nth-child(2)) { margin-top: -2rem; }
+  .node { grid-column: 2; }
+  .slot { grid-column: 1; }
+  .card { padding: 2rem; }
+  .entry:nth-child(odd) .slot { grid-column: 3; }
+}
+</style>

@@ -1,0 +1,91 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+import Button from '../../ui/Button.astro';
+
+/* threads in a 1440 x 360 box, all passing through the centre (720, 180) */
+const COUNT = 36;
+const threads = Array.from({ length: COUNT }, (_, i) => {
+  const t = i / (COUNT - 1);
+  const r = (n: number) => Math.round(n);
+  return `M-10 ${r(50 + 230 * t)} C260 ${r(400 - 350 * t)} 380 ${r(-90 + 470 * t)} 720 180 S1150 ${r(430 - 470 * t)} 1450 ${r(290 - 210 * t)}`;
+});
+
+/* what goes in on the left, what comes out on the right (x, y in % of the box) */
+const chips = [
+  { x: 14, y: 24, icon: 'files', label: 'Documents' },
+  { x: 24, y: 72, icon: 'cloud', label: 'Customer records' },
+  { x: 34, y: 34, icon: 'database', label: 'Internal tools' },
+  { x: 66, y: 68, icon: 'check', label: 'Cited answer' },
+  { x: 77, y: 27, icon: 'flow', label: 'Prepared action' },
+  { x: 87, y: 70, icon: 'lock', label: 'Audit record' },
+];
+---
+
+<section class="about-hero relative isolate overflow-hidden pt-10 medium:pt-16">
+  <Container>
+    <div fd-parent class="flex flex-col items-center gap-4 text-center">
+      <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">About Medha</Eyebrow>
+      <h1 fd-animate="heading-anime" class="heading-h1">
+        Building the intelligence behind <span class="text-gradient medium:-mb-[0.15em] medium:block medium:pb-[0.15em]">tomorrow’s enterprises.</span>
+      </h1>
+      <p class="max-w-[38.5rem] text-muted-light">
+        We bring models, knowledge and automation together so teams can build AI that understands their business and runs under their control.
+      </p>
+      <div class="mt-6 flex flex-wrap justify-center gap-4">
+        <Button text="Explore Our Platform" link="#approach" arrow class="py-2.5" />
+        <Button text="Meet Our Team" link="#team" variant="light" class="py-2.5" />
+      </div>
+    </div>
+  </Container>
+
+  <div class="stage" fd-self>
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="about-thread" x1="0" x2="1440" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#38a5fe" /><stop offset="0.46" stop-color="#9874f0" /><stop offset="0.7" stop-color="#c1a6ff" /><stop offset="1" stop-color="#fdae7c" />
+        </linearGradient>
+      </defs>
+      <g stroke="url(#about-thread)">
+        {threads.map((d) => <path class="thread" d={d} />)}
+        {threads.filter((_, i) => i % 6 === 2).map((d, i) => <path class="pulse" d={d} pathLength="100" style={`animation-delay:${i * -0.9}s`} />)}
+      </g>
+    </svg>
+    <ul aria-label="What Medha connects and produces">
+      {chips.map((chip) => (
+        <li class="chip" style={`left:${chip.x}%;top:${chip.y}%`}>
+          <img src={`/images/how/${chip.icon}.svg`} alt="" width="16" height="16" />{chip.label}
+        </li>
+      ))}
+    </ul>
+    <img class="core" src="/images/integrations/core.svg" alt="Medha AI" width="281" height="281" />
+  </div>
+</section>
+
+<style>
+.about-hero { background: radial-gradient(40rem 20rem at 50% 82%, #e9dcff99, transparent), radial-gradient(34rem 18rem at 10% 85%, #dcecff99, transparent), radial-gradient(34rem 18rem at 90% 85%, #ffe6d899, transparent); }
+.stage { position: relative; width: 100%; min-height: 16rem; aspect-ratio: 4 / 1; margin-block: 2rem 3rem; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thread, .pulse { vector-effect: non-scaling-stroke; }
+.thread { stroke-width: 0.85; opacity: 0.4; }
+.pulse { display: none; stroke-width: 2.5; stroke-linecap: round; }
+.chip { position: absolute; translate: -50% -50%; display: flex; align-items: center; gap: 0.375rem; white-space: nowrap; padding: 0.5rem 0.75rem; border: 0.0625rem solid #fff; border-radius: 100rem; background: #ffffffd9; box-shadow: 0 0.25rem 0.75rem #82828226; font-size: 0.8125rem; line-height: 1.25; color: #191d4a; }
+/* the artwork carries room for its shadow, most of it below the 180px mark */
+.core { position: absolute; left: 50%; top: 50%; width: 11rem; max-width: none; translate: -50% calc(-50% + 0.9rem); }
+@media (prefers-reduced-motion: no-preference) {
+  /* pathLength is 100, so one short dash travels the whole thread */
+  .pulse { display: inline; stroke-dasharray: 4 96; animation: flow 5.5s linear infinite; }
+  @keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+}
+@media (max-width: 47.99rem) {
+  .stage { min-height: 18rem; }
+  .core { width: 8rem; translate: -50% calc(-50% + 0.65rem); }
+  .chip { padding: 0.25rem 0.5rem; font-size: 0.625rem; }
+  .chip:nth-child(1) { left: 18% !important; top: 12% !important; }
+  .chip:nth-child(2) { left: 24% !important; top: 88% !important; }
+  .chip:nth-child(3) { left: 17% !important; top: 33% !important; }
+  .chip:nth-child(4) { left: 79% !important; top: 68% !important; }
+  .chip:nth-child(5) { left: 77% !important; top: 14% !important; }
+  .chip:nth-child(6) { left: 77% !important; top: 90% !important; }
+}
+</style>

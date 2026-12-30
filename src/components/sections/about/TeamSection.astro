@@ -1,0 +1,36 @@
+---
+import Container from '../../ui/Container.astro';
+import Eyebrow from '../../ui/Eyebrow.astro';
+
+/* placeholders until real photos, names and roles arrive */
+const teams = [
+  { name: 'Engineering', tint: '#c8dfff' },
+  { name: 'Research', tint: '#ddd1f5' },
+  { name: 'Design', tint: '#f7d8c8' },
+  { name: 'Solutions', tint: '#c8d9ea' },
+];
+---
+
+<section id="team" class="bg-white py-14 large:py-25">
+  <Container class="grid gap-8 medium:grid-cols-2 medium:gap-20">
+    <div fd-parent class="flex flex-col items-start gap-4">
+      <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">Our Team</Eyebrow>
+      <h2 fd-animate="heading-anime" class="heading-h3 text-[#191d4a]">Different minds. A shared ambition.</h2>
+    </div>
+    <div fd-parent class="flex flex-col gap-4 text-muted">
+      <p>Our work brings together engineering, research, design and enterprise experience. We study how decisions get made, where work slows down and what people need to trust an AI system.</p>
+      <p>Those questions shape how we build Medha, from the models we test to the approval buttons people use every day.</p>
+    </div>
+  </Container>
+
+  <Container class="mt-10 large:mt-16">
+    <ul class="grid grid-cols-2 gap-4 large:grid-cols-4" fd-parent>
+      {teams.map((team) => (
+        <li class="flex flex-col gap-3">
+          <img src="/images/about/person.svg" alt="" width="400" height="500" loading="lazy" class="h-auto w-full rounded-xl" style={`background:linear-gradient(160deg,#f6f7f8,${team.tint})`} />
+          <p class="text-center font-medium text-[#191d4a]">{team.name}</p>
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

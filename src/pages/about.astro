@@ -1,20 +1,28 @@
 ---
-import Container from '../components/ui/Container.astro';
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/layout/Navbar.astro';
-import Eyebrow from '../components/ui/Eyebrow.astro';
+import AboutHeroSection from '../components/sections/about/AboutHeroSection.astro';
+import StorySection from '../components/sections/about/StorySection.astro';
+import PrinciplesSection from '../components/sections/about/PrinciplesSection.astro';
+import ApproachSection from '../components/sections/about/ApproachSection.astro';
+import DirectionSection from '../components/sections/about/DirectionSection.astro';
+import TeamSection from '../components/sections/about/TeamSection.astro';
+import CultureSection from '../components/sections/about/CultureSection.astro';
+import FaqSection from '../components/sections/home/FaqSection.astro';
+import AboutCtaSection from '../components/sections/about/AboutCtaSection.astro';
 ---
 
-<Layout title="About - Astro Starter" description="Learn more about Astro Starter and our approach to rooted wellbeing.">
+<Layout title="About - Medha AI" description="Why we are building Medha AI, the enterprise intelligence platform.">
   <Navbar />
   <main>
-    <section class="section-padding min-h-[60vh] flex items-center">
-      <Container wrapperClass="w-full">
-          <div class="text-center">
-            <Eyebrow class="mb-4">About Us</Eyebrow>
-            <h1 class="heading-h1">About Us</h1>
-          </div>
-        </Container>
-    </section>
+    <AboutHeroSection />
+    <StorySection />
+    <PrinciplesSection />
+    <ApproachSection />
+    <DirectionSection />
+    <TeamSection />
+    <CultureSection />
+    <FaqSection />
+    <AboutCtaSection />
   </main>
 </Layout>
