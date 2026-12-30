@@ -2,46 +2,31 @@
 import Container from '../../ui/Container.astro';
 import Eyebrow from '../../ui/Eyebrow.astro';
 
-const points = [
-  ['connect', 'Connect Your Systems', 'Prebuilt connectors for CRM, ERP, IT, HR and data platforms, set up in minutes instead of months.'],
-  ['permissions', 'Keep Permissions Intact', 'Medha inherits access rules from every source, so people and agents only see what they are allowed to.'],
-  ['act', 'Act Where Work Happens', 'Agents reply in Teams and Slack, update tickets and write back to your systems of record.'],
-];
-/* positions in the 1280 x 282 Figma diagram, listed left to right (the stagger order) */
+/* centres in the 1282 x 439 Figma diagram, listed left to right (the stagger order) */
 const nodes: { x: number; y: number; label: string; icon?: string }[] = [
-  { x: 120, y: 146, label: 'Snowflake' },
-  { x: 199, y: 25, label: 'Database' },
-  { x: 281, y: 194, label: 'SharePoint' },
-  { x: 373, y: 126, label: 'SAP' },
-  { x: 841, y: 173.5, label: 'Slack', icon: 'slack' },
-  { x: 927, y: 82.5, label: 'Stripe', icon: 'stripe' },
-  { x: 1003, y: 225.5, label: 'Claude', icon: 'claude' },
-  { x: 1134, y: 167.5, label: 'Notion', icon: 'notion' },
+  { x: 83.5, y: 220, label: 'Snowflake' },
+  { x: 153, y: 333, label: 'Guardrail' },
+  { x: 237, y: 38, label: 'Database' },
+  { x: 376, y: 322, label: 'SharePoint' },
+  { x: 425, y: 183, label: 'SAP' },
+  { x: 871.5, y: 175.5, label: 'Slack', icon: 'slack' },
+  { x: 961.5, y: 357.5, label: 'Gmail', icon: 'gmail' },
+  { x: 1035.5, y: 218.5, label: 'Claude', icon: 'claude' },
+  { x: 1102.5, y: 14.5, label: 'Stripe', icon: 'stripe' },
+  { x: 1170.5, y: 345.5, label: 'Notion', icon: 'notion' },
 ];
 ---
 
 <section class="integrations overflow-hidden bg-white py-14 large:py-20">
   <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
-    <Eyebrow class="uppercase">Integrations</Eyebrow>
-    <h2 fd-animate="heading-anime" class="heading-h3">Plugs Into The Tools You Already Use</h2>
+    <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">Integrations</Eyebrow>
+    <h2 fd-animate="heading-anime" class="heading-h3 text-[#191d4a]">Plugs Into The Tools You Already Use</h2>
     <p class="max-w-[32rem] text-muted">
       Connect Medha to your business systems, knowledge bases and data platforms with 200+ connectors, or bring your own through the API.
     </p>
   </Container>
 
-  <Container class="mt-10 large:mt-16">
-    <ul fd-parent class="grid gap-10 text-center large:grid-cols-3">
-      {points.map(([icon, title, text]) => (
-        <li class="mx-auto flex max-w-[18.9375rem] flex-col items-center gap-6">
-          <img src={`/images/integrations/${icon}.svg`} alt="" width="52" height="52" />
-          <div class="flex flex-col gap-2">
-            <h3 class="title">{title}</h3>
-            <p class="text-[0.9375rem] leading-[1.3333] text-muted">{text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-
+  <Container class="mt-10 large:mt-20">
     <div class="diagram">
       <img class="dots" data-dots src="/images/integrations/dots.svg" alt="" width="489" height="436" loading="lazy" />
       <div class="lines" data-lines aria-hidden="true">
@@ -50,12 +35,10 @@ const nodes: { x: number; y: number; label: string; icon?: string }[] = [
       </div>
       <ul aria-label="Connected tools">
         {nodes.map((node) => (
-          <li
-            class:list={['node', node.icon ? 'logo' : 'name']}
-            style={`left:${node.x / 12.8}%;top:${node.y / 2.82}%`}
-            data-node
-          >
-            {node.icon ? <img src={`/images/integrations/${node.icon}.svg`} alt={node.label} width="24" height="24" /> : node.label}
+          <li class="node" style={`left:${node.x / 12.82}%;top:${node.y / 4.39}%`}>
+            <span class={node.icon ? 'logo' : 'name'} data-node>
+              {node.icon ? <img src={`/images/integrations/${node.icon}.svg`} alt={node.label} width="24" height={node.icon === 'gmail' ? 18 : 24} /> : node.label}
+            </span>
           </li>
         ))}
       </ul>
@@ -78,30 +61,30 @@ const nodes: { x: number; y: number; label: string; icon?: string }[] = [
     // Centre first, then the lines draw left to right, then the tools.
     gsap
       .timeline({ scrollTrigger: { trigger: diagram, start: 'top 75%', once: true } })
+      .timeScale(1.1)
       .fromTo(find('[data-core]'), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)' })
       .fromTo(find('[data-dots]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, '<0.2')
       .fromTo(find('[data-lines]'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power1.inOut' })
-      .fromTo(find('[data-node]'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power3.out', stagger: 0.12 });
+      .fromTo(find('[data-node]'), { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power3.out', stagger: 0.12 });
   }
 </script>
 
 <style>
-.title { font-family: var(--font-body); font-size: 1.125rem; font-weight: 500; line-height: 1.1111; letter-spacing: 0; text-transform: none; }
-.diagram { position: relative; isolation: isolate; margin-top: 5rem; aspect-ratio: 1280 / 282; }
+.diagram { position: relative; isolation: isolate; aspect-ratio: 1282 / 439; }
 .dots, .lines, .centre { position: absolute; }
 .dots { left: 50%; top: 50%; max-width: none; translate: -50% -50%; z-index: -1; }
 .lines { inset: 0; mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
 .lines img { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
 .lines .mirror { left: 50%; scale: -1 1; }
-.node { position: absolute; }
-.name { padding: 0.375rem 0.625rem; border: 0.0625rem solid var(--color-border); border-radius: 0.5rem; background: var(--color-surface); font-size: 0.75rem; line-height: 1.3333; color: var(--color-muted); }
-.logo { margin-top: -1.28125rem; padding: 0.46875rem; border: 0.0625rem solid #0000000a; border-radius: 0.625rem; background: #fff; filter: drop-shadow(0 0.25rem 0.25rem #9b9b9b14); }
+.node { position: absolute; translate: -50% -50%; }
+.name { display: block; white-space: nowrap; padding: 0.375rem 0.625rem; border: 0.0625rem solid #0000000a; border-radius: 0.5rem; background: #fff; filter: drop-shadow(0 0.25rem 0.25rem #9b9b9b14); font-size: 0.75rem; line-height: 1.3333; color: var(--color-muted); }
+.logo { display: grid; place-items: center; aspect-ratio: 1; padding: 0.46875rem; border: 0.0625rem solid #0000000a; border-radius: 0.625rem; background: #fff; filter: drop-shadow(0 0.25rem 0.25rem #9b9b9b14); }
 .centre { inset: 0; display: grid; place-items: center; pointer-events: none; }
 .core { position: relative; width: 9.0625rem; aspect-ratio: 1; border: 0.0625rem solid #38a5fe; border-radius: 50%; background: #7bb9f00a; }
 /* the artwork carries room for its shadow below the ring */
 .core img { position: absolute; left: 50%; top: 50%; width: 102.6%; max-width: none; translate: -50% calc(-50% + 0.8rem); }
 @media (max-width: 61.99rem) {
-  .diagram { margin-top: 3rem; aspect-ratio: auto; min-height: 14rem; }
+  .diagram { aspect-ratio: auto; min-height: 14rem; }
   .core { width: 5rem; }
   .core img { translate: -50% calc(-50% + 0.4rem); }
   .name { padding: 0.25rem 0.375rem; font-size: 0.625rem; }
