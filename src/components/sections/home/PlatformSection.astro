@@ -11,16 +11,16 @@ const img = (name: string) => `/images/platform/${name}`;
 ---
 
 <section class="bg-white pt-14 large:pt-20">
-  <Container class="flex flex-col items-center gap-4 text-center">
+  <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow class="uppercase">The Platform</Eyebrow>
-    <h2 fd-animate="fade-up" class="heading-h3 max-w-[33.625rem]">A Complete AI Stack, Built To Work As One</h2>
-    <p fd-animate="fade-up" class="max-w-[38.5rem] text-muted">
+    <h2 fd-animate="heading-anime" class="heading-h3 max-w-[33.625rem]">A Complete AI Stack, Built To Work As One</h2>
+    <p class="max-w-[38.5rem] text-muted">
       Build with your own models and knowledge, deploy in any environment and orchestrate agents across every team. One stack, one set of controls.
     </p>
   </Container>
 
   <Container class="mt-10">
-    <ol class="steps">
+    <ol fd-parent class="steps">
       {steps.map((step, i) => (
         <>
           {i > 0 && <li class:list={['line', `line-${i}`]} data-line aria-hidden="true"></li>}
@@ -38,7 +38,11 @@ const img = (name: string) => `/images/platform/${name}`;
   <div class="scene">
     <div class="stage">
       <div class="band" aria-hidden="true"></div>
-      <img class="portrait" src={img('portrait.webp')} alt="A woman wearing AI glasses" width="1024" height="1280" loading="lazy" />
+      <div class="portrait" data-model="/models/model-ai.glb" role="img" aria-label="A woman wearing AI glasses">
+        <canvas></canvas>
+        {/* up to 768px, and if WebGL or the model fails */}
+        <img src={img('portrait.webp')} alt="" width="1024" height="1280" loading="lazy" />
+      </div>
       <div class="fade" aria-hidden="true"></div>
 
       <div class="cards">
@@ -75,18 +79,35 @@ const img = (name: string) => `/images/platform/${name}`;
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
   gsap.registerPlugin(ScrollTrigger);
-
-  const list = document.querySelector<HTMLElement>('.steps');
-  if (list && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // One by one: step, its connecting line draws, next step.
-    const timeline = gsap.timeline({ scrollTrigger: { trigger: list, start: 'top 75%', once: true } });
-    list.querySelectorAll<HTMLElement>('[data-step], [data-line]').forEach((item) => {
-      if (item.hasAttribute('data-line')) {
-        timeline.fromTo(item, { clipPath: 'inset(0% 100% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.7, ease: 'power1.inOut' });
-      } else {
-        timeline.fromTo(item, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power3.out' });
-      }
+  // the floating cards pop in one by one
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.from('.scene .cards > *', {
+      scale: 0, autoAlpha: 0, duration: 0.7, ease: 'back.out(1.4)', stagger: 0.25,
+      scrollTrigger: { trigger: '.scene .agent', start: 'top 60%', once: true },
     });
+  }
+
+  // desktop only: three.js and the model load when the section is near
+  const box = document.querySelector<HTMLElement>('[data-model]');
+  if (box) {
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      import('../../../scripts/platform-model.js')
+        .then(({ initPlatformModel }) => initPlatformModel(box))
+        .catch((error) => {
+          console.error(error);
+          box.classList.add('failed');
+        });
+    }, { rootMargin: '100% 0px' });
+    const desktop = matchMedia('(min-width: 48.0625rem)');
+    const watch = () => {
+      if (!desktop.matches) return;
+      desktop.removeEventListener('change', watch);
+      near.observe(box);
+    };
+    desktop.addEventListener('change', watch);
+    watch();
   }
 </script>
 
@@ -111,10 +132,19 @@ const img = (name: string) => `/images/platform/${name}`;
 }
 
 /* photo with floating cards; --u is one Figma pixel of the 1440 design */
-.scene { container-type: inline-size; overflow: hidden; }
+.scene { container-type: inline-size; overflow: hidden; margin-top: clamp(2.5rem, 6vw, 6rem); }
 .stage { --u: calc(100cqw / 1440); position: relative; aspect-ratio: 1440 / 823; }
 .band { position: absolute; inset-inline: calc(var(--u) * -8); top: calc(var(--u) * 431); height: calc(var(--u) * 570); max-height: calc(100% - calc(var(--u) * 431)); border-radius: calc(var(--u) * 1000); filter: blur(calc(var(--u) * 40)); opacity: 0.8; background: linear-gradient(#fff, #a7d7ff 15%, #c9d2fb 32%, #dad0f9 48%, #ebcdf7 64%); }
-.portrait { position: absolute; top: 0; left: calc(var(--u) * 395); width: calc(var(--u) * 649); max-width: none; height: calc(var(--u) * 789); object-fit: cover; object-position: top; }
+.portrait { position: absolute; top: 0; left: calc(var(--u) * 395); width: calc(var(--u) * 649); aspect-ratio: 649 / 789; }
+.portrait canvas, .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+/* the model is cut flat at the chest, so it dissolves before reaching that edge */
+.portrait canvas { mask-image: linear-gradient(#000 62%, #0000 87%); }
+.portrait img, .portrait.failed canvas { display: none; }
+.portrait.failed img { display: block; }
+@media (max-width: 48rem) {
+  .portrait canvas { display: none; }
+  .portrait img { display: block; }
+}
 .fade { position: absolute; inset: auto 0 0; height: calc(var(--u) * 321); background: linear-gradient(#fff0, #fff 82%); }
 
 .cards > * { position: absolute; }
@@ -154,8 +184,11 @@ const img = (name: string) => `/images/platform/${name}`;
 @media (max-width: 47.99rem) {
   .scene { container-type: normal; }
   .stage { --u: 0.0625rem; aspect-ratio: auto; padding: 2rem 1.25rem; }
-  .portrait { position: relative; display: block; left: 0; width: 100%; max-width: 26rem; height: auto; margin-inline: auto; }
-  .band, .fade { display: none; }
+  .portrait { position: relative; left: 0; width: 100%; max-width: 26rem; margin-inline: auto; aspect-ratio: auto; }
+  .portrait img { height: auto; mask-image: linear-gradient(#000 60%, #0000 98%); }
+  .fade { display: none; }
+  /* same colour glow as desktop, sized from the photo's width */
+  .band { --w: min(100vw - 2.5rem, 26rem); inset-inline: -2rem; top: calc(var(--w) * 0.7); height: calc(var(--w) * 0.75); max-height: none; border-radius: 50%; filter: blur(2rem); }
   .cards { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-top: -2rem; }
   .cards > * { position: static; width: 100%; max-width: 20rem; }
   .cards > .pill { width: auto; font-size: 0.875rem; }

@@ -12,9 +12,10 @@ interface Props {
   padded?: boolean;
   class?: string;
   wrapperClass?: string;
+  [attribute: `fd-${string}`]: string | boolean | undefined;
 }
 
-const { size = 'xlarge', padded = true, class: className = '', wrapperClass = '' } = Astro.props;
+const { size = 'xlarge', padded = true, class: className = '', wrapperClass = '', ...attributes } = Astro.props;
 
 const SIZES = {
   small: 'container-small',
@@ -31,10 +32,10 @@ const wrapper = ['padding-global', wrapperClass].filter(Boolean).join(' ');
 {
   padded ? (
     <div class={wrapper}>
-      {containerClass ? <div class={containerClass}><slot /></div> : <slot />}
+      {containerClass ? <div class={containerClass} {...attributes}><slot /></div> : <slot />}
     </div>
   ) : containerClass ? (
-    <div class={containerClass}><slot /></div>
+    <div class={containerClass} {...attributes}><slot /></div>
   ) : (
     <slot />
   )

@@ -66,16 +66,16 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
 ---
 
 <section class="how bg-linear-to-b from-surface to-white py-14 large:py-25">
-  <Container class="flex flex-col items-center gap-4 text-center">
+  <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow class="uppercase">How It Works</Eyebrow>
-    <h2 fd-animate="fade-up" class="heading-h3">From First Use Case To Every Team.</h2>
-    <p fd-animate="fade-up" class="max-w-[38.5rem] text-muted">
+    <h2 fd-animate="heading-anime" class="heading-h3">From First Use Case To Every Team.</h2>
+    <p class="max-w-[38.5rem] text-muted">
       Start with one workflow and grow across the business. Our solutions engineers work alongside your team at every step.
     </p>
   </Container>
 
   <Container class="mt-10 flex flex-col gap-3 large:mt-16">
-    <div data-home class="hidden large:block">
+    <div fd-parent fd-self data-home class="hidden large:block">
       <div class="panel" data-panel>
         <img class="pattern one" src="/images/products/pattern.svg" alt="" />
         <img class="pattern two" src="/images/products/pattern.svg" alt="" />
@@ -87,7 +87,7 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
       </div>
     </div>
 
-    <ul class="grid gap-3 large:grid-cols-3">
+    <ul fd-parent class="grid gap-3 large:grid-cols-3">
       {steps.map((step, i) => (
         <li class="step" data-tab data-open={i === 0 ? '' : undefined}>
           <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`how-visual-${i}`}>

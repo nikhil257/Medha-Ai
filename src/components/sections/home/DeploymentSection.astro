@@ -30,16 +30,16 @@ const badges = [
   <img class="glyphs left" src="/images/deploy/glyphs.svg" alt="" width="566" height="300" loading="lazy" />
   <img class="glyphs right" src="/images/deploy/glyphs.svg" alt="" width="566" height="300" loading="lazy" />
 
-  <Container class="flex flex-col items-center gap-4 text-center">
+  <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow class="uppercase">Deployment</Eyebrow>
-    <h2 fd-animate="fade-up" class="heading-h3">Deploy Where Your Data Lives.</h2>
-    <p fd-animate="fade-up" class="max-w-[32rem] text-muted">
+    <h2 fd-animate="heading-anime" class="heading-h3">Deploy Where Your Data Lives.</h2>
+    <p class="max-w-[32rem] text-muted">
       Run the same platform in our cloud, your cloud or your data centre, and move between them without rewriting a line.
     </p>
   </Container>
 
-  <Container class="mt-10 flex flex-col items-center gap-7 large:mt-16">
-    <div fd-animate="fade-up" class="scroller" tabindex="0" role="region" aria-label="Deployment options compared">
+  <Container fd-parent class="mt-10 flex flex-col items-center gap-7 large:mt-16">
+    <div class="scroller" tabindex="0" role="region" aria-label="Deployment options compared">
       <table>
         <thead>
           <tr>

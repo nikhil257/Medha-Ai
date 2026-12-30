@@ -10,9 +10,9 @@ const action = import.meta.env.PUBLIC_CONTACT_FORM_ACTION || '';
       <img class="wave one" src="/images/cta/wave.svg" alt="" width="792" height="820" loading="lazy" />
       <img class="wave two" src="/images/cta/wave.svg" alt="" width="792" height="820" loading="lazy" />
 
-      <div fd-animate="fade-up" class="relative flex w-full flex-col items-center gap-4 text-center text-white">
+      <div fd-parent class="relative flex w-full flex-col items-center gap-4 text-center text-white">
         <img src="/images/cta/mark.svg" alt="" width="35" height="36" />
-        <h2 class="title">Put Intelligence To Work<br /> Across Your Enterprise.</h2>
+        <h2 fd-animate="heading-anime" class="title">Put Intelligence To Work<br /> Across Your Enterprise.</h2>
         <p class="max-w-[26.375rem]">Start free in minutes, or book a 30-minute demo and see Medha working on your own data.</p>
 
         <form id="cta-form" method="post" action={action}>

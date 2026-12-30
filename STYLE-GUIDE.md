@@ -36,4 +36,4 @@ H4 is our own step (not seen in the design yet).
 Gutter `padding-global` 20px to 80px. Section `section-padding` 56px to 80px. Breakpoints: 30, 48, 62, 75, 90rem. Mobile and tablet layouts are ours (no frames). Hover, focus and mobile menu states are ours.
 
 ## Motion
-`fd-animate` attributes (`src/animations/initAnimations.js`) and Lenis.
+`fd-parent` blocks (`src/animations/revealSequence.js`), `fd-animate="heading-anime"` headings (`src/animations/initAnimations.js`) and Lenis.

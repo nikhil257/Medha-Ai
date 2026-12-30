@@ -21,18 +21,18 @@ const nodes: { x: number; y: number; label: string; icon?: string }[] = [
 ---
 
 <section class="integrations overflow-hidden bg-white py-14 large:py-20">
-  <Container class="flex flex-col items-center gap-4 text-center">
+  <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow class="uppercase">Integrations</Eyebrow>
-    <h2 fd-animate="fade-up" class="heading-h3">Plugs Into The Tools You Already Use</h2>
-    <p fd-animate="fade-up" class="max-w-[32rem] text-muted">
+    <h2 fd-animate="heading-anime" class="heading-h3">Plugs Into The Tools You Already Use</h2>
+    <p class="max-w-[32rem] text-muted">
       Connect Medha to your business systems, knowledge bases and data platforms with 200+ connectors, or bring your own through the API.
     </p>
   </Container>
 
   <Container class="mt-10 large:mt-16">
-    <ul class="grid gap-10 text-center large:grid-cols-3">
+    <ul fd-parent class="grid gap-10 text-center large:grid-cols-3">
       {points.map(([icon, title, text]) => (
-        <li fd-animate="fade-up" class="mx-auto flex max-w-[18.9375rem] flex-col items-center gap-6">
+        <li class="mx-auto flex max-w-[18.9375rem] flex-col items-center gap-6">
           <img src={`/images/integrations/${icon}.svg`} alt="" width="52" height="52" />
           <div class="flex flex-col gap-2">
             <h3 class="title">{title}</h3>

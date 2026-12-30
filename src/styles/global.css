@@ -148,54 +148,20 @@ html.lenis {
   will-change: transform, opacity, visibility;
 }
 
-[fd-animate="fade-up"] {
+/* body entrance (animations/revealSequence.js): hidden until their turn */
+[fd-parent]:not([data-fd-done])[fd-self],
+[fd-parent]:not([data-fd-done]):not([fd-self]) > *:not([fd-animate="heading-anime"], :has([fd-animate="heading-anime"])),
+[fd-parent]:not([data-fd-done]) :has([fd-animate="heading-anime"]) > *:not([fd-animate="heading-anime"], :has([fd-animate="heading-anime"])) {
   opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 100px, 0);
 }
 
-[fd-animate="fade-in-up"],
-[fd-animate="fade-in-bottom"] {
-  opacity: 0;
+[fd-animate="heading-anime"] {
   visibility: hidden;
-  transform: translate3d(0, 80px, 0);
 }
 
-[fd-animate="fade-in-left"] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(-80px, 0, 0);
-}
-
-[fd-animate="fade-in-right"] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(80px, 0, 0);
-}
-
-[fd-animate="child-fade-up"] > *,
-[fd-animate="child-fade-in-up"] > *,
-[fd-animate="child-fade-in-bottom"] > * {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 80px, 0);
-}
-
-[fd-animate="child-fade-in-left"] > * {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(-80px, 0, 0);
-}
-
-[fd-animate="child-fade-in-right"] > * {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(80px, 0, 0);
-}
-
-[fd-animate="heading-anime"] [data-fd-char] {
-  opacity: 0;
-  visibility: hidden;
-  transform: translate3d(0, 110%, 0);
+/* a gradient word only paints inside its own box: give descenders and the last letter room */
+[fd-animate="heading-anime"] .text-gradient .text-gradient {
+  margin: -0.15em -0.1em;
+  padding: 0.15em 0.1em;
 }
 

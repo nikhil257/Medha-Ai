@@ -1,131 +1,60 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { initRevealSequence } from './revealSequence';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const fadeAnimations = ['fade-up', 'fade-in-up', 'fade-in-bottom', 'fade-in-left', 'fade-in-right'];
-
-const childAnimations = [
-  'child-fade-up',
-  'child-fade-in-up',
-  'child-fade-in-bottom',
-  'child-fade-in-left',
-  'child-fade-in-right',
-];
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const createScrollTrigger = (element) => ({
   trigger: element,
   start: 'top 90%',
 });
 
-const splitHeading = (element) => {
-  const text = element.textContent?.trim();
-
-  if (!text) return [];
-
-  element.setAttribute('aria-label', text);
-  element.textContent = '';
-
-  const characters = [];
-  const words = text.split(' ');
-
-  words.forEach((word, wordIndex) => {
-    const wordElement = document.createElement('span');
-    wordElement.setAttribute('aria-hidden', 'true');
-    wordElement.style.display = 'inline-block';
-    wordElement.style.whiteSpace = 'nowrap';
-    wordElement.style.overflow = 'hidden';
-
-    Array.from(word).forEach((character) => {
-      const characterElement = document.createElement('span');
-      characterElement.dataset.fdChar = '';
-      characterElement.textContent = character;
-      characterElement.style.display = 'inline-block';
-      wordElement.appendChild(characterElement);
-      characters.push(characterElement);
-    });
-
-    element.appendChild(wordElement);
-
-    if (wordIndex < words.length - 1) {
-      element.appendChild(document.createTextNode(' '));
-    }
-  });
-
-  return characters;
-};
-
 export const initAnimations = (container) => {
-  const splitElements = [];
-
   const context = gsap.context(() => {
-    fadeAnimations.forEach((animationName) => {
-      const elements = container.querySelectorAll(`[fd-animate="${animationName}"]`);
+    // Headings: words rise from 15px below, out of a blur.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      elements.forEach((element, index) => {
-        gsap.to(element, {
-          x: 0,
-          y: 0,
-          autoAlpha: 1,
-          duration: 1.2,
-          ease: 'power4.out',
-          scrollTrigger: createScrollTrigger(element),
-          delay: index * 0.08,
+    container.querySelectorAll('[fd-animate="heading-anime"]').forEach((element) => {
+      gsap.set(element, { visibility: 'visible' });
+      if (still) return;
+
+      const split = SplitText.create(element, { type: 'words' });
+      // background-clip text does not reach a moving word, so each carries its own slice of the gradient.
+      element.querySelectorAll('.text-gradient').forEach((gradient) => {
+        const whole = gradient.getBoundingClientRect();
+        // left on, the parent's clipped gradient paints over the moving line above; revert() restores it.
+        gradient.style.background = 'none';
+        split.words.filter((word) => gradient.contains(word)).forEach((word) => {
+          word.classList.add('text-gradient');
+          word.style.backgroundSize = `${whole.width}px 100%`;
+          word.style.backgroundPosition = `${whole.left - word.getBoundingClientRect().left}px 0`;
         });
       });
-    });
 
-    childAnimations.forEach((animationName) => {
-      const elements = container.querySelectorAll(`[fd-animate="${animationName}"]`);
-
-      elements.forEach((element) => {
-        const children = Array.from(element.children);
-
-        if (!children.length) return;
-
-        gsap.to(children, {
-          x: 0,
+      gsap.fromTo(
+        split.words,
+        { y: 15, autoAlpha: 0, filter: 'blur(10px)' },
+        {
           y: 0,
           autoAlpha: 1,
-          duration: 1,
-          ease: 'power4.out',
+          filter: 'blur(0px)',
+          duration: 0.8,
+          ease: 'power3.out',
           stagger: 0.12,
           scrollTrigger: createScrollTrigger(element),
-        });
-      });
-    });
-
-    const headings = container.querySelectorAll('[fd-animate="heading-anime"]');
-
-    headings.forEach((element) => {
-      splitElements.push({
-        element,
-        html: element.innerHTML,
-      });
-
-      const characters = splitHeading(element);
-
-      if (!characters.length) return;
-
-      gsap.to(characters, {
-        y: 0,
-        autoAlpha: 1,
-        duration: 1,
-        ease: 'power4.out',
-        stagger: 0.025,
-        scrollTrigger: createScrollTrigger(element),
-      });
+          onComplete: () => split.revert(),
+        },
+      );
     });
   }, container);
+
+  const stopSequence = initRevealSequence(container);
 
   ScrollTrigger.refresh();
 
   return () => {
+    stopSequence();
     context.revert();
-
-    splitElements.forEach(({ element, html }) => {
-      element.innerHTML = html;
-      element.removeAttribute('aria-label');
-    });
   };
 };

@@ -21,15 +21,15 @@ const plans = [
 ---
 
 <section class="pricing bg-white py-14 large:py-20">
-  <Container class="flex flex-col items-center gap-4 text-center">
+  <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow class="uppercase">Pricing</Eyebrow>
-    <h2 fd-animate="fade-up" class="heading-h3">Start Free. Scale When You're Ready.</h2>
-    <p fd-animate="fade-up" class="max-w-[32rem] text-muted">
+    <h2 fd-animate="heading-anime" class="heading-h3">Start Free. Scale When You're Ready.</h2>
+    <p class="max-w-[32rem] text-muted">
       Simple plans for teams getting started, and an enterprise plan for private deployments at scale.
     </p>
   </Container>
 
-  <Container class="mt-10 flex flex-col items-center gap-8 large:mt-16">
+  <Container fd-parent class="mt-10 flex flex-col items-center gap-8 large:mt-16">
     <div class="flex items-center gap-3 text-sm leading-[1.1429] font-medium">
       <div class="toggle" role="group" aria-label="Billing period">
         <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
@@ -38,7 +38,7 @@ const plans = [
       <span class="save">Save 20%</span>
     </div>
 
-    <ul fd-animate="fade-up" class="plans">
+    <ul class="plans">
       {plans.map((plan) => (
         <li class:list={['plan', { popular: plan.popular, custom: plan.custom }]}>
           {plan.popular && <img class="glow" src="/images/pricing/glow.svg" alt="" loading="lazy" />}

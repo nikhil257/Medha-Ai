@@ -13,23 +13,23 @@ import HeroDashboard from './HeroDashboard.astro';
   </div>
 
   <Container class="pt-10 medium:pt-13">
-    <div class="flex flex-col items-center gap-4 text-center">
-      <p fd-animate="fade-up" class="flex items-center gap-3 rounded-full bg-white py-1.5 pr-3 pl-1.5 text-sm leading-[1.1429] font-medium text-wordmark shadow-[0_0.25rem_0.25rem_#8282821f]">
+    <div fd-parent class="flex flex-col items-center gap-4 text-center">
+      <p class="flex items-center gap-3 rounded-full bg-white py-1.5 pr-3 pl-1.5 text-sm leading-[1.1429] font-medium text-wordmark shadow-[0_0.25rem_0.25rem_#8282821f]">
         <span class="flex -space-x-2">
           {[1, 2, 3].map((i) => <img src={`/images/hero/avatar-${i}.png`} alt="" width="24" height="24" />)}
         </span>
         <span class="border-l border-border pl-3">1M+ Users Use Medha</span>
       </p>
 
-      <h1 fd-animate="fade-up" class="heading-h1">
-        Build, deploy, and orchestrate <span class="text-gradient medium:block">powerful intelligence.</span>
+      <h1 fd-animate="heading-anime" class="heading-h1">
+        Build, deploy, and orchestrate <span class="text-gradient medium:-mb-[0.15em] medium:block medium:pb-[0.15em]">powerful intelligence.</span>
       </h1>
 
-      <p fd-animate="fade-up" class="max-w-[45.625rem] text-muted-light">
+      <p class="max-w-[45.625rem] text-muted-light">
         Medha is the AI ecosystem for the enterprise: model intelligence, AI agents, automation, knowledge management and private AI infrastructure, on one governed platform.
       </p>
 
-      <div fd-animate="fade-up" class="mt-6 flex flex-wrap justify-center gap-4">
+      <div class="mt-6 flex flex-wrap justify-center gap-4">
         <Button text="Start Build Free" link="#" arrow class="py-2.5" />
         <Button text="Talk to Our Team" link="/contact" variant="light" class="bg-[radial-gradient(60%_140%_at_92%_60%,#e8dcfb,transparent)] py-2.5" />
       </div>
