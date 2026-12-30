@@ -1,0 +1,43 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1265.96" height="691.409" viewBox="0 0 1265.96 691.409" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2147237195" filter="url(#filter0_fn_164_32281)">
+<path id="Vector 501886" d="M660.758 558.43C666.313 185.813 1060.76 310.945 1132.98 132.979C1088.53 516.719 774.646 327.63 660.758 558.43Z" fill="url(#paint0_radial_164_32281)"/>
+<path id="Vector 501890" d="M605.198 558.43C599.643 185.813 205.201 310.945 132.979 132.979C177.423 516.719 491.31 327.63 605.198 558.43Z" fill="url(#paint1_radial_164_32281)"/>
+</g>
+<defs>
+<filter id="filter0_fn_164_32281" x="0" y="-5.21168e-06" width="1265.96" height="691.409" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="66.4894" result="effect1_foregroundBlur_164_32281"/>
+<feTurbulence type="fractalNoise" baseFrequency="3.760000467300415 3.760000467300415" stitchTiles="stitch" numOctaves="3" result="noise" seed="8501" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_foregroundBlur_164_32281" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="#FFFFFF" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_164_32281">
+<feMergeNode in="effect1_foregroundBlur_164_32281" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+<radialGradient id="paint0_radial_164_32281" cx="0" cy="0" r="1" gradientTransform="matrix(-241.925 -989.227 422.002 -131.322 979.255 1122.21)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.58113" stop-color="white"/>
+<stop offset="0.689502" stop-color="#FECCA9"/>
+<stop offset="0.803127" stop-color="#C1A6FF"/>
+<stop offset="0.89534" stop-color="#95A2EF"/>
+<stop offset="0.955887" stop-color="#79BBF1"/>
+<stop offset="1" stop-color="#38A5FE"/>
+</radialGradient>
+<radialGradient id="paint1_radial_164_32281" cx="0" cy="0" r="1" gradientTransform="matrix(241.925 -989.227 -422.002 -131.322 286.701 1122.21)" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="0.58113" stop-color="white"/>
+<stop offset="0.689502" stop-color="#FECCA9"/>
+<stop offset="0.803127" stop-color="#C1A6FF"/>
+<stop offset="0.89534" stop-color="#95A2EF"/>
+<stop offset="0.955887" stop-color="#79BBF1"/>
+<stop offset="1" stop-color="#38A5FE"/>
+</radialGradient>
+</defs>
+</svg>
