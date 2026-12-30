@@ -58,8 +58,8 @@ const nodes: { x: number; y: number; label: string; icon?: string }[] = [
     const find = (selector: string) => diagram.querySelectorAll(selector);
     // Centre first, then the lines draw left to right, then the tools.
     gsap
-      .timeline({ scrollTrigger: { trigger: diagram, start: 'top 75%', once: true } })
-      .timeScale(1.1)
+      // follows the scroll and is complete when 70% of the section is in view; then it stays
+      .timeline({ scrollTrigger: { trigger: diagram.closest('section'), start: 'top 80%', end: '70% bottom', scrub: true, once: true } })
       .fromTo(find('[data-core]'), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)' })
       .fromTo(find('[data-halo]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, '<0.2')
       .fromTo(find('[data-lines]'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power1.inOut' })

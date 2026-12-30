@@ -10,6 +10,12 @@ const principles = [
   { art: 'blocks', title: 'Built to evolve', text: 'Start with one workflow. Add new models, tools and teams as your needs change.' },
 ];
 const log = [['Source found', '09.14'], ['Policy checked', '09.15'], ['Credit approved', '09.18']];
+
+/* sample data for the growth chart: [month, workflows]. The plot spans x 28-292, y 12 (12 workflows) to 96 (none). */
+const growth: [month: number, count: number][] = [[1, 1], [3, 2], [6, 4], [9, 7], [12, 11]];
+const px = (month: number) => 28 + ((month - 1) / 11) * 258;
+const py = (count: number) => 96 - count * 7;
+const line = growth.map(([m, n], i) => `${i ? 'L' : 'M'}${px(m).toFixed(1)} ${py(n)}`).join('');
 ---
 
 <section id="principles" class="bg-[#fbfbfb] py-14 large:py-25">
@@ -53,7 +59,27 @@ const log = [['Source found', '09.14'], ['Policy checked', '09.15'], ['Credit ap
               </ol>
             )}
             {item.art === 'blocks' && (
-              <div class="blocks">{[30, 48, 66, 84, 100].map((h, i) => <i style={`height:${h}%;animation-delay:${i * 0.18}s`}></i>)}</div>
+              <div class="sheet chart">
+                <p class="line"><b>Workflows in use</b><span class="text-muted">First year</span></p>
+                <svg viewBox="0 0 300 112">
+                  <defs><linearGradient id="about-area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9874f0" stop-opacity="0.22" /><stop offset="1" stop-color="#9874f0" stop-opacity="0" /></linearGradient></defs>
+                  {[0, 4, 8, 12].map((n) => (
+                    <>
+                      <path class="grid" d={`M28 ${py(n)}H292`} />
+                      <text x="18" y={py(n) + 3} text-anchor="end">{n}</text>
+                    </>
+                  ))}
+                  <path fill="url(#about-area)" d={`${line}V96H28Z`} />
+                  <path class="trend" d={line} pathLength="1" />
+                  {growth.map(([m, n]) => (
+                    <>
+                      <circle cx={px(m)} cy={py(n)} r="3" />
+                      <text x={px(m)} y="109" text-anchor="middle">{`M${m}`}</text>
+                    </>
+                  ))}
+                  <text class="value" x={px(12)} y={py(11) - 7} text-anchor="middle">11</text>
+                </svg>
+              </div>
             )}
           </div>
         </li>
@@ -81,15 +107,20 @@ h3 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 500; line-h
 .answer { border-color: transparent; background: #191d4a; color: #fff; }
 .rings { display: grid; place-items: center; width: 7rem; aspect-ratio: 1; border: 0.0625rem dashed #afa9f1; border-radius: 50%; box-shadow: 0 0 0 1rem #dfddff66, 0 0 0 2rem #e6efff80; }
 .rings svg { width: 3.75rem; }
-.blocks { display: flex; align-items: flex-end; gap: 0.5rem; height: 9rem; }
-.blocks i { width: 2.5rem; border-radius: 0.5rem; background: linear-gradient(160deg, #fdf9ff, #a5c4ff 55%, #b398fc); box-shadow: inset -0.5rem 0 #8d72db33; }
+.chart { max-width: 20rem; padding-bottom: 0.75rem; }
+.chart svg { display: block; width: 100%; height: auto; margin-top: 0.25rem; overflow: visible; }
+.chart text { fill: var(--color-muted); font-size: 9px; }
+.chart .value { fill: #191d4a; font-size: 10px; font-weight: 600; }
+.grid { stroke: #ededed; stroke-width: 1; }
+.trend { fill: none; stroke: #9874f0; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart circle { fill: #fff; stroke: #9874f0; stroke-width: 2; }
 @media (prefers-reduced-motion: no-preference) {
   .network path { animation: march 1s linear infinite; }
   @keyframes march { to { stroke-dashoffset: -8; } }
   .rings { animation: breathe 3.2s ease-in-out infinite; }
   @keyframes breathe { 50% { box-shadow: 0 0 0 1.25rem #dfddff4d, 0 0 0 2.5rem #e6efff4d; } }
-  .blocks i { animation: lift 2.8s ease-in-out infinite; }
-  @keyframes lift { 50% { translate: 0 -0.5rem; } }
+  .trend { stroke-dasharray: 1; animation: draw 1.6s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
 }
 @media (min-width: 48rem) {
   .cards { grid-template-columns: 1fr 1fr; }
