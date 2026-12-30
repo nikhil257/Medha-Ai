@@ -137,6 +137,8 @@ html.lenis {
   pointer-events: none;
 }
 
+.offscreen, .offscreen *, .offscreen *::before, .offscreen *::after { animation-play-state: paused !important; }
+
 .scroll-locked {
   overflow: hidden;
 }
