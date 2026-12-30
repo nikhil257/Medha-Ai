@@ -9,7 +9,26 @@ const principles = [
   { art: 'log', title: 'Transparency at every step', text: 'Every answer should have a source and every action a record you can review.' },
   { art: 'blocks', title: 'Built to evolve', text: 'Start with one workflow. Add new models, tools and teams as your needs change.' },
 ];
-const log = [['Source found', '09.14'], ['Policy checked', '09.15'], ['Credit approved', '09.18']];
+/* card 3: [icon path, colour, label, chosen value, chip tint] */
+const controls = [
+  ['M4 4h16v7H4zM4 13h16v7H4zM16 7.5h.01M16 16.5h.01', '#3b6fe0', 'Data location', 'Your VPC', '#e8f0fd'],
+  ['M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9', '#7c5ce0', 'AI model', 'Medha Pro', '#f0eafd'],
+  ['M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0zM16.5 11a3 3 0 1 0-1-5.8M17 14.5a5 5 0 0 1 4.5 5.5h-3', '#3fa45b', 'Access', 'Finance team', '#e6f6ea'],
+];
+/* card 4: [step, time, tick colour] */
+const trail = [['Policy checked', '09:14', '#3b6fe0'], ['Approval requested', '09:15', '#3b6fe0'], ['Credit issued', '09:18', '#3fa45b']];
+
+/* product-screen illustrations (Auvant's pattern): header, rows, footer and a notice under it.
+   A row is [icon, name, detail, value]; the figures and names are sample data. */
+const screens: Record<string, { title: string; sub: string; pill: string; rows: string[][]; actions?: boolean; foot: [string, string]; toast: [icon: string, title: string, text: string] }> = {
+  approve: {
+    title: 'Approval queue', sub: 'support-assistant · Shopify', pill: '1 waiting',
+    rows: [['check', 'Order checked', 'Delivery arrived 3 days late', '09.14'], ['check', 'Policy matched', 'Late delivery, credit up to $25', '09.15']],
+    actions: true,
+    foot: ['Credit $20 to Ben Ito', 'Waiting for you'],
+    toast: ['lock', 'You decide', 'Nothing is sent until you approve'],
+  },
+};
 
 /* sample data for the growth chart: [month, workflows]. The plot spans x 28-292, y 12 (12 workflows) to 96 (none). */
 const growth: [month: number, count: number][] = [[1, 1], [3, 2], [6, 4], [9, 7], [12, 11]];
@@ -32,11 +51,63 @@ const line = growth.map(([m, n], i) => `${i ? 'L' : 'M'}${px(m).toFixed(1)} ${py
           <h3>{item.title}</h3>
           <p class="mt-2 text-[0.9375rem] leading-[1.5] text-muted">{item.text}</p>
           <div class="demo" aria-hidden="true">
-            {item.art === 'approve' && (
-              <div class="sheet">
-                <p class="line"><b>Customer credit · $20</b><span class="tag">Verified</span></p>
-                <p class="line">Delivery checked against policy<img src="/images/how/check.svg" alt="" width="16" height="16" /></p>
-                <p class="line">Waiting for you<span class="approve">Approve</span></p>
+            {screens[item.art] && (({ title, sub, pill, rows, actions, foot, toast }) => (
+              <div class="screen">
+                <div class="panel">
+                  <div class="head">
+                    <p><b>{title}</b><small>{sub}</small></p>
+                    <span class="pill">{pill}</span>
+                  </div>
+                  <ul>
+                    {rows.map(([icon, name, detail, value]) => (
+                      <li class="row">
+                        <span class="icon"><img src={`/images/how/${icon}.svg`} alt="" width="14" height="14" /></span>
+                        <p><b>{name}</b><small>{detail}</small></p>
+                        <span class="value">{value}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  {actions && <p class="actions"><span>Reject</span><span class="approve">Approve</span></p>}
+                  <p class="foot"><span>{foot[0]}</span><span>{foot[1]}</span></p>
+                </div>
+                <div class="toast">
+                  <span class="icon"><img src={`/images/how/${toast[0]}.svg`} alt="" width="16" height="16" /></span>
+                  <p><b>{toast[1]}</b><small>{toast[2]}</small></p>
+                </div>
+              </div>
+            ))(screens[item.art])}
+            {item.art === 'shield' && (
+              <div class="scene">
+                <svg class="behind shield" viewBox="0 0 64 70"><path fill="url(#about-soft)" d="M32 2c8 6 17 8 28 9v21c0 18-12 30-28 36C16 62 4 50 4 32V11c11-1 20-3 28-9z" /><path fill="#fff" d="M32 14a6 6 0 0 1 3 11.2L37 36H27l2-10.8A6 6 0 0 1 32 14z" /><defs><linearGradient id="about-soft" x2="1" y2="1"><stop stop-color="#e6e0ff" /><stop offset="1" stop-color="#b9a9f6" /></linearGradient></defs></svg>
+                <div class="float">
+                  <p class="title"><svg viewBox="0 0 24 24" class="stroke" style="color:#3b6fe0"><path d="M6 11h12v10H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11M12 15v2" /></svg>Data controls</p>
+                  <ul>
+                    {controls.map(([icon, colour, label, value, tint]) => (
+                      <li class="row control">
+                        <svg viewBox="0 0 24 24" class="stroke" style={`color:${colour}`}><path d={icon} /></svg>
+                        <span>{label}</span>
+                        <span class="select" style={`background:${tint}`}>{value}<svg viewBox="0 0 24 24" class="stroke"><path d="m7 10 5 5 5-5" /></svg></span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            )}
+            {item.art === 'log' && (
+              <div class="scene">
+                <svg class="behind doc" viewBox="0 0 60 72"><path fill="#fbfaff" stroke="#e7e3f7" d="M8 2h32l18 18v44a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" /><path fill="#ddd6f8" d="M40 2v12a6 6 0 0 0 6 6h12z" /><path stroke="#c9bdf7" stroke-width="4" stroke-linecap="round" d="M11 24h24M11 34h34M11 44h19" /></svg>
+                <div class="float">
+                  <p class="title"><svg viewBox="0 0 24 24"><path fill="#4f7bf0" d="M12 1c1.2 6.5 4.500 9.800 11 11-6.500 1.200-9.800 4.500-11 11-1.2-6.5-4.500-9.800-11-11C7.500 10.800 10.800 7.500 12 1z" /></svg>Credit approved</p>
+                  <p class="source"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h7" /></svg>Refund policy · § 4.2</p>
+                  <ol>
+                    {trail.map(([step, time, colour]) => (
+                      <li class="row step">
+                        <svg viewBox="0 0 24 24" class="stroke" style={`color:${colour}`}><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM7.500 12.500l3 3 6-6.500" /></svg>
+                        <span>{step}</span><time>{time}</time>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               </div>
             )}
             {item.art === 'network' && (
@@ -47,16 +118,6 @@ const line = growth.map(([m, n], i) => `${i ? 'L' : 'M'}${px(m).toFixed(1)} ${py
                 <svg class="out" viewBox="0 0 60 120" preserveAspectRatio="none"><path d="M0 60H60" /></svg>
                 <span class="answer">Answer</span>
               </div>
-            )}
-            {item.art === 'shield' && (
-              <div class="rings">
-                <svg viewBox="0 0 64 64"><defs><linearGradient id="about-shield" x2="1" y2="1"><stop stop-color="#38a5fe" /><stop offset="0.6" stop-color="#9874f0" /><stop offset="1" stop-color="#c1a6ff" /></linearGradient></defs><path fill="url(#about-shield)" d="M32 3 56 12v17c0 15-10 26-24 32C18 55 8 44 8 29V12z" /><path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="m21 31 8 8 15-16" /></svg>
-              </div>
-            )}
-            {item.art === 'log' && (
-              <ol class="sheet">
-                {log.map(([what, at]) => <li class="line"><span class="flex items-center gap-2"><img src="/images/how/check.svg" alt="" width="16" height="16" />{what}</span><span class="text-muted">{at}</span></li>)}
-              </ol>
             )}
             {item.art === 'blocks' && (
               <div class="sheet chart">
@@ -92,21 +153,56 @@ const line = growth.map(([m, n], i) => `${i ? 'L' : 'M'}${px(m).toFixed(1)} ${py
 .cards { display: grid; gap: 1rem; }
 .principle { display: flex; flex-direction: column; overflow: hidden; padding: 1.75rem 1.75rem 0; border: 0.0625rem solid #ededed; border-radius: 1rem; background: #fff; }
 h3 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 500; line-height: 1.3; color: #191d4a; }
-.demo { display: grid; place-items: center; min-height: 13rem; margin-top: auto; padding-block: 1rem; background: radial-gradient(ellipse at 50% 65%, #ece6ff, transparent 68%); font-size: 0.8125rem; line-height: 1.4; color: #191d4a; }
+.demo { flex: 1; display: grid; place-items: center; min-height: 13rem; margin-top: auto; padding-block: 1rem; background: radial-gradient(ellipse at 50% 65%, #ece6ff, transparent 68%); font-size: 0.8125rem; line-height: 1.4; color: #191d4a; }
 .sheet { width: 100%; max-width: 19rem; padding: 0.5rem 1rem; border: 0.0625rem solid #ededed; border-radius: 0.75rem; background: #fff; box-shadow: 0 0.5rem 1.25rem #40356314; }
 .line { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding-block: 0.625rem; }
 .line + .line { border-top: 0.0625rem solid #f0f0f0; }
-.tag { padding: 0.125rem 0.5rem; border-radius: 0.375rem; background: #65a3581a; color: #3f7d34; font-size: 0.6875rem; }
-.approve { padding: 0.25rem 0.875rem; border-radius: 100rem; background: #191d4a; color: #fff; font-size: 0.75rem; }
+.screen { display: flex; flex-direction: column; align-items: flex-end; gap: 0.75rem; width: 100%; max-width: 23rem; text-align: left; }
+.panel { width: 100%; overflow: hidden; border: 0.0625rem solid #ededed; border-radius: 0.75rem; background: #fff; box-shadow: 0 1.25rem 2.5rem -1.25rem #40356333; }
+.screen b { display: block; font-weight: 600; font-size: 0.78125rem; line-height: 1.3; }
+.screen small { display: block; font-size: 0.6875rem; line-height: 1.4; color: var(--color-muted); }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 0.875rem; border-bottom: 0.0625rem solid #f0f0f0; }
+.pill { flex: none; padding: 0.1875rem 0.5rem; border-radius: 100rem; background: #f1edff; color: #5b46c2; font-size: 0.65625rem; font-weight: 500; }
+.panel ul { padding-inline: 0.875rem; }
+.row { display: flex; align-items: center; gap: 0.625rem; padding-block: 0.5rem; }
+.row + .row { border-top: 0.0625rem solid #f0f0f0; }
+.row p { flex: 1; min-width: 0; }
+.icon { flex: none; display: grid; place-items: center; width: 1.75rem; aspect-ratio: 1; border-radius: 0.5rem; background: #f4f2ff; }
+.value { flex: none; font-size: 0.6875rem; color: var(--color-muted); }
+.actions { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0 0.875rem 0.625rem; font-size: 0.75rem; }
+.actions span { padding: 0.25rem 0.875rem; border: 0.0625rem solid #ededed; border-radius: 100rem; }
+.actions .approve { border-color: transparent; background: #191d4a; color: #fff; }
+.foot { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.875rem; border-top: 0.0625rem solid #f0f0f0; background: #fbfaff; font-size: 0.6875rem; color: var(--color-muted); }
+.toast { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.875rem 0.5rem 0.5rem; border: 0.0625rem solid #ededed; border-radius: 0.75rem; background: #fff; box-shadow: 0 1rem 1.5rem -0.75rem #40356340; }
+.scene { position: relative; width: 100%; max-width: 21rem; padding: 3.25rem 0 0.5rem 1.75rem; text-align: left; }
+.behind { position: absolute; top: 0; left: 0; filter: drop-shadow(0 0.5rem 1rem #5a46a026); }
+.behind.shield { width: 5.5rem; }
+.behind.doc { width: 6rem; rotate: -12deg; }
+.float { position: relative; padding: 0.875rem 1rem; border: 0.0625rem solid #e9e7f3; border-radius: 1rem; background: #fff; box-shadow: 0 1.25rem 2.5rem -0.75rem #40356333; }
+.float svg { flex: none; width: 1.125rem; height: 1.125rem; }
+.stroke { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.title { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 600; }
+.source { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.625rem; padding: 0.3125rem 0.75rem 0.3125rem 0.5rem; border-radius: 0.5rem; background: #f0eafd; }
+.source svg { color: #6b4fd8; }
+.float ul, .float ol { margin-top: 0.75rem; padding-top: 0.5rem; border-top: 0.0625rem solid #e9e7f3; }
+.control { white-space: nowrap; }
+.control > span:first-of-type { flex: 1; }
+.float .row + .row { border-top: 0; }
+.select { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem; min-width: 7.25rem; padding: 0.3125rem 0.5rem 0.3125rem 0.75rem; border-radius: 0.5rem; font-size: 0.75rem; }
+.float .select svg { width: 0.875rem; height: 0.875rem; }
+.step { position: relative; padding-block: 0.375rem; }
+.step span { flex: 1; }
+.step time { font-variant-numeric: tabular-nums; color: var(--color-muted); font-size: 0.75rem; }
+/* dotted link between one tick and the next */
+.step + .step::before { content: ''; position: absolute; left: 0.5rem; top: -0.375rem; height: 0.75rem; border-left: 0.125rem dotted #c7c5d4; }
 .network { display: flex; align-items: center; justify-content: center; width: 100%; }
+.network ul, .answer { flex: none; }
 .network ul { display: grid; gap: 0.5rem; }
 .network li, .answer { display: flex; align-items: center; gap: 0.375rem; white-space: nowrap; padding: 0.375rem 0.625rem; border: 0.0625rem solid #ededed; border-radius: 0.5rem; background: #fff; box-shadow: 0 0.25rem 0.5rem #4035630f; }
 .network svg { flex: 0 1 4rem; min-width: 1rem; height: 7.5rem; fill: none; stroke: #b29ff5; stroke-width: 1.25; stroke-dasharray: 4 4; }
 .network .out { flex-basis: 2.5rem; }
 .network .mark { width: 2.75rem; height: auto; }
 .answer { border-color: transparent; background: #191d4a; color: #fff; }
-.rings { display: grid; place-items: center; width: 7rem; aspect-ratio: 1; border: 0.0625rem dashed #afa9f1; border-radius: 50%; box-shadow: 0 0 0 1rem #dfddff66, 0 0 0 2rem #e6efff80; }
-.rings svg { width: 3.75rem; }
 .chart { max-width: 20rem; padding-bottom: 0.75rem; }
 .chart svg { display: block; width: 100%; height: auto; margin-top: 0.25rem; overflow: visible; }
 .chart text { fill: var(--color-muted); font-size: 9px; }
@@ -117,8 +213,14 @@ h3 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 500; line-h
 @media (prefers-reduced-motion: no-preference) {
   .network path { animation: march 1s linear infinite; }
   @keyframes march { to { stroke-dashoffset: -8; } }
-  .rings { animation: breathe 3.2s ease-in-out infinite; }
-  @keyframes breathe { 50% { box-shadow: 0 0 0 1.25rem #dfddff4d, 0 0 0 2.5rem #e6efff4d; } }
+  /* the screen builds up row by row; paused until the section is on screen */
+  .head, .row, .actions, .foot, .toast, .behind, .title, .source { animation: rise 0.6s ease-out both; }
+  .row:nth-child(1) { animation-delay: 0.15s; }
+  .row:nth-child(2) { animation-delay: 0.3s; }
+  .row:nth-child(3) { animation-delay: 0.45s; }
+  .actions, .foot { animation-delay: 0.6s; }
+  .toast { animation-delay: 0.9s; }
+  @keyframes rise { from { opacity: 0; translate: 0 0.625rem; } }
   .trend { stroke-dasharray: 1; animation: draw 1.6s ease-out both; }
   @keyframes draw { from { stroke-dashoffset: 1; } }
 }
