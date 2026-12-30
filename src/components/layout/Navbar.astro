@@ -80,21 +80,28 @@ const navItems = [
 
   toggle?.addEventListener('click', () => {
     if (!menu || !bar) return;
-    // keeps the close button exactly where the menu button was, below the announcement
-    menu.style.paddingTop = `${Math.max(0, bar.getBoundingClientRect().top)}px`;
+    // starts at the nav bar, so the announcement stays visible above it
+    menu.style.setProperty('--top', `${Math.max(0, bar.getBoundingClientRect().top)}px`);
+    // locking scroll removes the scrollbar; pad by its width so nothing moves sideways
+    const gap = `${window.innerWidth - document.documentElement.clientWidth}px`;
     menu.showModal();
     scroll.lenisCustomStop?.();
+    document.documentElement.style.paddingRight = menu.style.paddingRight = gap;
   });
-  menu?.addEventListener('close', () => scroll.lenisCustomStart?.());
+  menu?.addEventListener('close', () => {
+    scroll.lenisCustomStart?.();
+    document.documentElement.style.paddingRight = '';
+  });
   menu?.addEventListener('click', (e) => (e.target as Element).closest('a') && menu.close());
   window.matchMedia('(min-width: 75rem)').addEventListener('change', (e) => e.matches && menu?.close());
 </script>
 
 <style>
 .icon-button { display: grid; place-items: center; padding: 0.5rem; border: 0.0625rem solid var(--color-border); border-radius: 50%; background: #fff; cursor: pointer; }
-.menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; background: #fff; color: inherit; }
-.menu[open] { display: flex; flex-direction: column; animation: menu-in 0.3s ease-out; }
-.menu::backdrop { background: #fff; }
-@keyframes menu-in { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .menu[open] { animation: none; } }
+.menu { width: 100%; max-width: none; height: calc(100dvh - var(--top, 0px)); max-height: none; margin: var(--top, 0px) 0 0; padding: 0; border: 0; overflow-y: auto; background: #fff; color: inherit; opacity: 0; clip-path: inset(0 0 100% 0);
+  transition: opacity 0.4s ease, clip-path 0.5s cubic-bezier(0.7, 0, 0.2, 1), display 0.5s allow-discrete, overlay 0.5s allow-discrete; }
+.menu[open] { display: flex; flex-direction: column; opacity: 1; clip-path: inset(0); }
+@starting-style { .menu[open] { opacity: 0; clip-path: inset(0 0 100% 0); } }
+.menu::backdrop { background: transparent; }
+@media (prefers-reduced-motion: reduce) { .menu { transition: none; } }
 </style>
