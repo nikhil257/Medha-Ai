@@ -1,6 +1,5 @@
 ---
 import Container from '../../ui/Container.astro';
-import Button from '../../ui/Button.astro';
 
 /* floating tags in mirrored pairs; x (from the centre) and y are fractions of the background's width,
    so they stay put against the face. The rows sit above and below the headline. */
@@ -9,12 +8,12 @@ const tags = [
   { label: 'AI Agents', x: 0.31, y: 0.21, color: '#d9f36b' },
   { label: 'Automation', x: -0.36, y: 0.3, color: '#fdf6ab' },
   { label: 'Knowledge', x: 0.36, y: 0.3, color: '#ffb7d9' },
-  { label: 'Governance', x: -0.27, y: 0.555, color: '#b9f5d0' },
-  { label: 'Private AI', x: 0.27, y: 0.555, color: '#efb9fb' },
+  { label: 'Governance', x: -0.27, y: 0.57, color: '#b9f5d0' },
+  { label: 'Private AI', x: 0.27, y: 0.57, color: '#efb9fb' },
 ];
 ---
 
-<section class="about-hero relative isolate overflow-hidden pb-14 large:pb-24">
+<section class="about-hero relative isolate overflow-hidden pb-14 large:pb-40">
   <img class="backdrop" src="/images/about/hero-bg.webp" alt="" width="1482" height="1061" fetchpriority="high" />
 
   <ul aria-label="What Medha brings together">
@@ -32,10 +31,6 @@ const tags = [
       <p class="max-w-[36rem] text-[#4b3a85]">
         We bring models, knowledge and automation together so teams can build AI that understands their business and runs under their control.
       </p>
-      <div class="mt-4 flex flex-wrap justify-center gap-4">
-        <Button text="Meet Our Team" link="#team" variant="light" class="px-7 py-3.5 text-[#38237a]" />
-        <Button text="Explore Our Platform" link="#approach" class="bg-[#6b5ad8] px-7 py-3.5" />
-      </div>
     </div>
   </Container>
 </section>
