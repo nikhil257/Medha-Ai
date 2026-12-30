@@ -2,18 +2,16 @@
 import Container from '../../ui/Container.astro';
 import Eyebrow from '../../ui/Eyebrow.astro';
 
-/* centres in the 1282 x 439 Figma diagram, listed left to right (the stagger order) */
+/* centres in the 1280 x 282 Figma diagram, listed left to right (the stagger order) */
 const nodes: { x: number; y: number; label: string; icon?: string }[] = [
-  { x: 83.5, y: 220, label: 'Snowflake' },
-  { x: 153, y: 333, label: 'Guardrail' },
-  { x: 237, y: 38, label: 'Database' },
-  { x: 376, y: 322, label: 'SharePoint' },
-  { x: 425, y: 183, label: 'SAP' },
-  { x: 871.5, y: 175.5, label: 'Slack', icon: 'slack' },
-  { x: 961.5, y: 357.5, label: 'Gmail', icon: 'gmail' },
-  { x: 1035.5, y: 218.5, label: 'Claude', icon: 'claude' },
-  { x: 1102.5, y: 14.5, label: 'Stripe', icon: 'stripe' },
-  { x: 1170.5, y: 345.5, label: 'Notion', icon: 'notion' },
+  { x: 160, y: 161, label: 'Snowflake' },
+  { x: 236, y: 40, label: 'Database' },
+  { x: 322, y: 209, label: 'SharePoint' },
+  { x: 396, y: 141, label: 'SAP' },
+  { x: 861.5, y: 173.5, label: 'Slack', icon: 'slack' },
+  { x: 947.5, y: 82.5, label: 'Stripe', icon: 'stripe' },
+  { x: 1023.5, y: 225.5, label: 'Claude', icon: 'claude' },
+  { x: 1154.5, y: 167.5, label: 'Notion', icon: 'notion' },
 ];
 ---
 
@@ -26,24 +24,24 @@ const nodes: { x: number; y: number; label: string; icon?: string }[] = [
     </p>
   </Container>
 
-  <Container class="mt-10 large:mt-20">
+  <Container class="mt-10 large:mt-15">
     <div class="diagram">
-      <img class="dots" data-dots src="/images/integrations/dots.svg" alt="" width="489" height="436" loading="lazy" />
+      <img class="halo" data-halo src="/images/integrations/halo.svg" alt="" width="443" height="249" loading="lazy" />
       <div class="lines" data-lines aria-hidden="true">
         <img src="/images/integrations/lines-left.svg" alt="" />
         <img class="mirror" src="/images/integrations/lines-right.svg" alt="" />
       </div>
       <ul aria-label="Connected tools">
         {nodes.map((node) => (
-          <li class="node" style={`left:${node.x / 12.82}%;top:${node.y / 4.39}%`}>
+          <li class="node" style={`left:${node.x / 12.8}%;top:${node.y / 2.82}%`}>
             <span class={node.icon ? 'logo' : 'name'} data-node>
-              {node.icon ? <img src={`/images/integrations/${node.icon}.svg`} alt={node.label} width="24" height={node.icon === 'gmail' ? 18 : 24} /> : node.label}
+              {node.icon ? <img src={`/images/integrations/${node.icon}.svg`} alt={node.label} width="24" height="24" /> : node.label}
             </span>
           </li>
         ))}
       </ul>
       <div class="centre">
-        <span class="core" data-core><img src="/images/integrations/core.svg" alt="Medha AI" width="149" height="149" /></span>
+        <span class="core" data-core><img src="/images/integrations/core.svg" alt="Medha AI" width="281" height="281" /></span>
       </div>
     </div>
   </Container>
@@ -63,30 +61,33 @@ const nodes: { x: number; y: number; label: string; icon?: string }[] = [
       .timeline({ scrollTrigger: { trigger: diagram, start: 'top 75%', once: true } })
       .timeScale(1.1)
       .fromTo(find('[data-core]'), { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.7, ease: 'back.out(1.6)' })
-      .fromTo(find('[data-dots]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, '<0.2')
+      .fromTo(find('[data-halo]'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, '<0.2')
       .fromTo(find('[data-lines]'), { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'power1.inOut' })
       .fromTo(find('[data-node]'), { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: 'power3.out', stagger: 0.12 });
   }
 </script>
 
 <style>
-.diagram { position: relative; isolation: isolate; aspect-ratio: 1282 / 439; }
-.dots, .lines, .centre { position: absolute; }
-.dots { left: 50%; top: 50%; max-width: none; translate: -50% -50%; z-index: -1; }
-.lines { inset: 0; mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
+.diagram { position: relative; isolation: isolate; aspect-ratio: 1280 / 282; }
+.halo, .lines, .centre { position: absolute; }
+.halo { left: 50%; top: 50%; max-width: none; translate: -50% -50%; z-index: -1; }
+.lines { inset: 0; mask-image: linear-gradient(90deg, transparent, #000 13%, #000 85%, transparent); }
 .lines img { position: absolute; left: 0; top: 0; width: 50%; height: 100%; }
 .lines .mirror { left: 50%; scale: -1 1; }
 .node { position: absolute; translate: -50% -50%; }
-.name { display: block; white-space: nowrap; padding: 0.375rem 0.625rem; border: 0.0625rem solid #0000000a; border-radius: 0.5rem; background: #fff; filter: drop-shadow(0 0.25rem 0.25rem #9b9b9b14); font-size: 0.75rem; line-height: 1.3333; color: var(--color-muted); }
+.name { display: block; white-space: nowrap; padding: 0.375rem 0.625rem; border: 0.0625rem solid #fff; border-radius: 100rem; background: #fff; filter: drop-shadow(0 0 0.375rem #00000014); font-size: 0.75rem; line-height: 1.3333; color: var(--color-muted); }
 .logo { display: grid; place-items: center; aspect-ratio: 1; padding: 0.46875rem; border: 0.0625rem solid #0000000a; border-radius: 0.625rem; background: #fff; filter: drop-shadow(0 0.25rem 0.25rem #9b9b9b14); }
 .centre { inset: 0; display: grid; place-items: center; pointer-events: none; }
-.core { position: relative; width: 9.0625rem; aspect-ratio: 1; border: 0.0625rem solid #38a5fe; border-radius: 50%; background: #7bb9f00a; }
-/* the artwork carries room for its shadow below the ring */
-.core img { position: absolute; left: 50%; top: 50%; width: 102.6%; max-width: none; translate: -50% calc(-50% + 0.8rem); }
+.core { position: relative; width: 12.9rem; aspect-ratio: 1; border: 0.0775rem solid #fff; border-radius: 50%; background: #ffffff0a; }
+/* gradient hairline around the ring */
+.core::before { content: ''; position: absolute; inset: -0.0625rem; border-radius: 50%; padding: 0.0625rem; background: linear-gradient(160deg, #38a5fe, #c1a6ff 55%, #fecca9); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+/* the artwork (a 180px mark) carries room for its shadow, most of it below */
+.core img { position: absolute; left: 50%; top: 50%; width: 136%; max-width: none; translate: -50% calc(-50% + 1.5625rem); }
 @media (max-width: 61.99rem) {
   .diagram { aspect-ratio: auto; min-height: 14rem; }
-  .core { width: 5rem; }
-  .core img { translate: -50% calc(-50% + 0.4rem); }
+  .halo { width: 13rem; }
+  .core { width: 6.5rem; }
+  .core img { translate: -50% calc(-50% + 0.8rem); }
   .name { padding: 0.25rem 0.375rem; font-size: 0.625rem; }
   .logo { padding: 0.25rem; }
   .logo img { width: 1.125rem; }

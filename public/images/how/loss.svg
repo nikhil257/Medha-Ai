@@ -1,5 +1,12 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="14" viewBox="0 0 44 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Loss curve">
-<path id="Vector" d="M0.73 2.6C5.87 3.33 8.07 7 12.47 7.73C16.87 8.46 19.8 8.47 23.47 9.93C27.14 11.39 32.27 11.4 36.67 11.55C41.07 11.7 41.8 11.84 43.27 11.84" stroke-width="1.2" stroke-linecap="round" stroke="#FF0004"/>
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="81.5261" height="15.518" viewBox="0 0 81.5261 15.518" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Loss sparkline">
+<path id="Loss trend" d="M1.12311 4.49809C5.6211 4.21697 7.8701 4.49809 11.2436 5.62259C14.6171 6.74709 16.8661 7.59046 21.3641 7.87159C26.9866 8.15271 29.7978 9.55833 34.2958 10.9077C40.4805 12.482 47.2275 13.7752 53.9745 13.9439C62.4083 14.1688 69.7175 13.719 78.7135 13.7752" stroke-width="0.927711" stroke-linecap="round" stroke="url(#paint0_linear_165_42136)"/>
+<path id="Latest loss point" d="M78.8253 15.518C79.788 15.518 80.5683 14.7377 80.5683 13.7751C80.5683 12.8124 79.788 12.0321 78.8253 12.0321C77.8627 12.0321 77.0824 12.8124 77.0824 13.7751C77.0824 14.7377 77.8627 15.518 78.8253 15.518Z" fill="#A5A4FF"/>
 </g>
+<defs>
+<linearGradient id="paint0_linear_165_42136" x1="1.12311" y1="4.3967" x2="78.7135" y2="4.3967" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CCC0FF"/>
+<stop offset="1" stop-color="#9E9BFF"/>
+</linearGradient>
+</defs>
 </svg>

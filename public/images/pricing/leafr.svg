@@ -1,0 +1,19 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16.021" height="17.7273" viewBox="0 0 16.021 17.7273" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="starter-right-leaf">
+<path id="starter-right-base" d="M15.9375 0C14.4034 3.57955 10.483 3.83523 6.5625 6.5625C2.72727 9.20455 0.511364 12.9545 0 17.7273C2.30114 14.4886 6.05114 14.5739 9.375 12.8693C13.892 10.7386 16.5341 6.30682 15.9375 0Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_165_40007)"/>
+<path id="starter-right-sheen" d="M15.9375 0C14.4034 3.57955 10.483 3.83523 6.5625 6.5625C2.72727 9.20455 0.511364 12.9545 0 17.7273C2.30114 14.4886 6.05114 14.5739 9.375 12.8693C13.892 10.7386 16.5341 6.30682 15.9375 0Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_radial_165_40007)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_165_40007" x1="14.8295" y1="-8.26857e-07" x2="3.06818" y2="17.3011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#B3C6FF"/>
+<stop offset="0.29" stop-color="#BDB4FE"/>
+<stop offset="0.59" stop-color="#B692FB"/>
+<stop offset="1" stop-color="#8348D5"/>
+</linearGradient>
+<radialGradient id="paint1_radial_165_40007" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(9.54546 2.21591) scale(14.4886)">
+<stop stop-color="#D3EAFF"/>
+<stop offset="0.48" stop-color="#D5E6FF" stop-opacity="0.47"/>
+<stop offset="1" stop-color="#E2C7FE" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

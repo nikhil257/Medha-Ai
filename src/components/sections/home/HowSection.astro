@@ -13,14 +13,12 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
       { title: 'Connected sources', chip: 'Synced', chipCheck: true, rows: [
         { icon: 'files', label: 'SharePoint', note: '12,480 documents', end: 'check' },
         { icon: 'cloud', label: 'Salesforce', note: '2,310 accounts', end: 'check' },
-        { icon: 'database', label: 'SAP', note: '3 tables', end: 'check' },
-        { icon: 'mail', label: 'Accounts inbox', note: 'Syncing live', end: 'spinner' },
       ] },
       { title: 'Evaluation report', sub: 'invoice-assistant · v0.9', chip: 'Ready to ship', chipCheck: true,
         metrics: [['Answer accuracy', 96], ['Policy compliance', 99], ['Tool calls that succeed', 97], ['Answers grounded in sources', 98]],
         team: ['Tested on', '1,200', 'real cases'] },
-      { title: 'Fine-tuning', sub: 'acme-support-v3', chip: 'Epoch 3 of 4', metrics: [['Training on 48k tickets', 84]],
-        facts: [{ label: 'Loss', value: '0.21', icon: 'loss' }, { label: 'Runs in', value: 'Your VPC', icon: 'lock' }] },
+      { title: 'Fine-tuning', sub: 'acme-support-v3', chip: 'Epoch 3 of 4',
+        training: { percent: 84, note: 'Training on 48k tickets', loss: '0.21', runsIn: 'Your VPC' } },
     ],
   },
   {
@@ -65,11 +63,11 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
 ];
 ---
 
-<section class="how bg-[#101010] py-14 large:py-25">
+<section class="how py-14 large:py-25">
   <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text text-transparent uppercase">How It Works</Eyebrow>
-    <h2 fd-animate="heading-anime" class="heading-h3 text-white">From First Use Case To Every Team.</h2>
-    <p class="max-w-[38.5rem] text-[#d6d6d6]">
+    <h2 fd-animate="heading-anime" class="heading-h3 text-[#191d4a]">From First Use Case To Every Team.</h2>
+    <p class="max-w-[38.5rem] text-muted">
       Start with one workflow and grow across the business. Our solutions engineers work alongside your team at every step.
     </p>
   </Container>
@@ -87,18 +85,16 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
       </div>
     </div>
 
-    <ul fd-parent class="grid gap-6 large:grid-cols-3 large:gap-10">
+    <ul fd-parent class="grid gap-3 large:grid-cols-3">
       {steps.map((step, i) => (
         <li class="step" data-tab data-open={i === 0 ? '' : undefined}>
           <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`how-visual-${i}`}>
-            <span class="track">
-              <span class="icon"><img src={`/images/how/${step.icon}.svg`} alt="" width="24" height="24" /></span>
-              <span data-progress aria-hidden="true"><span></span></span>
-            </span>
-            <span class="copy text-lg leading-[1.1111] font-medium">{step.title}</span>
+            <span class="icon"><img src={`/images/how/${step.icon}.svg`} alt="" width="24" height="24" /></span>
+            <span class="text-lg leading-[1.1111] font-medium text-[#191d4a]">{step.title}</span>
           </button>
-          <p class="copy mt-3 text-[0.9375rem] leading-[1.3333] text-[#d6d6d6]">{step.text}</p>
+          <p class="mt-3 text-[0.9375rem] leading-[1.3333] text-muted">{step.text}</p>
           <div data-slot></div>
+          <span data-progress aria-hidden="true"><span></span></span>
         </li>
       ))}
     </ul>
@@ -113,37 +109,24 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
 </script>
 
 <style>
-.panel { container-type: inline-size; position: relative; display: grid; overflow: hidden; border: 0.0625rem solid var(--color-border); border-radius: 0.75rem; background: url('/images/how/panel.svg') center / 100% 100%; }
-/* soft patches of dots behind the cards */
-.dots { position: absolute; width: 40%; height: 75%; pointer-events: none; background: radial-gradient(circle, #fff8 30%, transparent 36%) 0 0 / 1.1cqw 1.1cqw; mask-image: radial-gradient(closest-side, #000 30%, transparent); }
-.dots.one { left: 3%; top: -20%; }
-.dots.two { right: -4%; bottom: -15%; }
+.how { background: radial-gradient(40rem 30rem at 0 70%, #e9dcff66, transparent), radial-gradient(40rem 30rem at 100% 70%, #e9dcff66, transparent), radial-gradient(60rem 18rem at 50% 30%, #e3efff80, transparent), #fff; }
+.panel { container-type: inline-size; position: relative; isolation: isolate; display: grid; overflow: hidden; border: 0.0625rem solid #ededed; border-radius: 0.75rem; background: url('/images/how/panel.jpg') center / cover; }
+/* halftone patches in the lower corners */
+.dots { position: absolute; z-index: -1; width: 39%; aspect-ratio: 8 / 3; background: url('/images/how/dots.svg') center / 100% 100%; mask-image: radial-gradient(closest-side, #000, transparent); pointer-events: none; }
+.dots.one { left: -19.5%; bottom: 22%; }
+.dots.two { right: 0; bottom: 0; }
 .tabs-slide { display: grid; align-content: center; opacity: 0; transition: opacity 1s ease-in-out, visibility 1s; }
 .tabs-slide[data-active] { opacity: 1; }
 
-.step { display: flex; flex-direction: column; padding: 1.5rem; cursor: pointer; }
-.step[data-open] { cursor: default; }
-.step button { display: flex; flex-direction: column; align-items: flex-start; gap: 2.5rem; color: #fff; text-align: left; cursor: pointer; }
+.step { position: relative; display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.75rem; border: 0.0625rem solid #ededed; border-radius: 0.75rem; background: #fff; cursor: pointer; transition: box-shadow 0.6s; }
+.step[data-open] { border-color: transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #38a5fe80, #c1a6ff 50%, #fecca980) border-box; box-shadow: 0 0.25rem 0.5rem #8282821f; cursor: default; }
+.step button { display: flex; flex-direction: column; align-items: flex-start; gap: 2.5rem; text-align: left; cursor: pointer; }
 .step [data-slot]:not(:empty) { margin-top: 1rem; }
-.copy { opacity: 0.64; transition: opacity 0.6s; }
-.step[data-open] .copy { opacity: 1; }
-
-/* icon with an arrow line that fills while its tab plays, and stays filled once passed */
-.track { position: relative; display: flex; align-self: stretch; align-items: center; gap: 0.625rem; margin-right: -1.5rem; }
-.track::after { content: ''; position: absolute; right: 0; border-block: 0.3125rem solid transparent; border-left: 0.625rem solid #606060; transition: border-color 0.6s; }
-.step[data-done] .track::after { border-left-color: #fff; }
-.step [data-progress] { flex: 1; height: 0.0625rem; margin-right: 0.5rem; border-radius: 0; background: #606060; }
-.step [data-progress] span { border-radius: 0; background: linear-gradient(90deg, #38a5fe 16%, #95a2ef 30%, #c1a6ff 45%, #fecca9 70%, #fff); opacity: 0; transition: opacity 0.6s; }
-.step[data-open] [data-progress] span, .step[data-done] [data-progress] span { opacity: 1; }
-.icon { display: grid; flex: none; place-items: center; padding: 0.5rem; border: 0.03125rem solid #242424; border-radius: 0.375rem; background: #383838; transition: background-color 0.6s, border-color 0.6s; }
-.icon img { filter: brightness(0) invert(1); opacity: 0.4; transition: filter 0.6s, opacity 0.6s; }
-.step[data-open] .icon { border-color: #ededed; background: #fff; }
-.step[data-open] .icon img { filter: brightness(0); opacity: 1; }
+.icon { display: grid; place-items: center; padding: 0.5rem; border: 0.03125rem solid #ededed; border-radius: 0.375rem; background: #fff; box-shadow: 0 0.125rem 0.25rem 0.03125rem #8282821f; }
+/* the open card's timer, along its foot */
+.step [data-progress] { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 0.625rem; visibility: hidden; }
+.step[data-open] [data-progress] { visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
-  /* the arrowhead lights up as the line reaches it */
-  .step[data-open] .track::after { animation: tip 8s linear forwards paused; }
-  :global(.how[data-playing]) .step[data-open] .track::after { animation-play-state: running; }
-  @keyframes tip { 0%, 94% { border-left-color: #606060; } 100% { border-left-color: #fff; } }
   /* slower than the shared tab timing: the old cards fade away, then the new ones drift in */
   :global(.how[data-seen] .tabs-slide[data-active] .rise) { animation-duration: 1.4s; animation-delay: 0.4s; }
   :global(.how[data-seen] .tabs-slide[data-active] .rise:nth-child(2)) { animation-delay: 0.65s; }
@@ -154,7 +137,7 @@ const steps: { icon: string; title: string; text: string; cards: [Card, Card, Ca
   @keyframes -global-panel-in { from { opacity: 0; } }
 }
 @media (max-width: 61.99rem) {
-  .step { padding: 0; }
-  .track { margin-right: 0; }
+  .step { padding: 1rem 1rem 1.5rem; }
+  .step [data-progress] { left: 1rem; right: 1rem; }
 }
 </style>

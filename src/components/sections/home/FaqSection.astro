@@ -13,7 +13,7 @@ const suggestions = [
 ];
 ---
 
-<section class="faq bg-white py-14 large:py-20">
+<section class="faq py-14 large:py-20">
   <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow>FAQs</Eyebrow>
     <h2 fd-animate="heading-anime" class="heading-h3 capitalize">Questions and Answers</h2>
@@ -22,9 +22,7 @@ const suggestions = [
     </p>
   </Container>
 
-  <Container class="relative isolate mt-10 flex flex-col items-center gap-6 large:mt-16">
-    <img class="pattern left" src="/images/faq/pattern.svg" alt="" width="300" height="351" loading="lazy" />
-    <img class="pattern right" src="/images/faq/pattern.svg" alt="" width="300" height="351" loading="lazy" />
+  <Container class="mt-10 flex flex-col items-center gap-6 large:mt-16">
 
     <div class="frame" fd-self>
       <div class="chat">
@@ -160,12 +158,8 @@ const suggestions = [
 </script>
 
 <style>
-.faq { position: relative; isolation: isolate; overflow: hidden; }
-.faq::before { content: ''; position: absolute; inset: 30% 0 8%; z-index: -1; background: linear-gradient(#fff0, #a7d7ff40 25%, #c9d2fb40 50%, #ebcdf740 70%, #fff0); }
+.faq { background: url('/images/faq/bg.jpg') center / cover; }
 .talk { font-weight: 500; color: #9874f0; text-decoration: underline; text-underline-position: from-font; }
-.pattern { position: absolute; z-index: -1; top: 1.25rem; max-width: none; pointer-events: none; }
-.pattern.left { right: calc(50% + 19.5rem); }
-.pattern.right { left: calc(50% + 17.75rem); }
 
 .frame { width: 100%; max-width: 53rem; padding: 0.25rem; border-radius: 0.75rem; background: #f5f5f5; }
 .chat { display: flex; flex-direction: column; gap: 2rem; padding: 1.5rem; border: 0.0625rem solid transparent; border-radius: 0.625rem; background: radial-gradient(#e4e4ea 0.0625rem, #0000 0.09375rem) padding-box 0 0 / 1.75rem 1.75rem, linear-gradient(#fff, #fff) padding-box, linear-gradient(160deg, #38a5fe, #c1a6ff 55%, #fecca9) border-box; box-shadow: 0 0.25rem 0.5rem #8282821f; }
@@ -202,8 +196,7 @@ const suggestions = [
 @media (max-width: 47.99rem) {
   .chat { padding: 1rem; }
   .exchange { min-height: 22rem; }
-  .pattern { display: none; }
-}
+  }
 @media (prefers-reduced-motion: reduce) {
   .question, .reply, .answer, .dots span { animation: none !important; }
 }

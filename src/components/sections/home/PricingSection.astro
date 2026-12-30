@@ -13,14 +13,13 @@ const plans = [
     name: 'Growth', yearly: '$499', monthly: '$624', action: 'Start 14-Day Trial', variant: 'dark' as const, popular: true,
     features: ['Everything in Starter', '$500 in credits, then pay as you go', 'Unlimited agents and workflows', 'All 200+ connectors and SSO', 'Email and chat support'],
   },
-  {
-    name: 'Enterprise', custom: true, action: 'Talk to Sales', variant: 'light' as const,
-    features: ['Private VPC, on-premises or air-gapped', 'Dedicated GPUs and fine-tuning', 'SSO, SCIM, RBAC and audit export', 'Solutions engineers alongside your team', '99.95% uptime SLA'],
-  },
 ];
 ---
 
-<section class="pricing bg-[#fbfbfb] py-14 large:py-20">
+<section class="pricing relative isolate overflow-hidden bg-white py-14 large:py-20">
+  <img class="pattern left" src="/images/pricing/pattern.webp" alt="" width="704" height="491" loading="lazy" />
+  <img class="pattern right" src="/images/pricing/pattern.webp" alt="" width="704" height="491" loading="lazy" />
+
   <Container class="flex flex-col items-center gap-4 text-center" fd-parent>
     <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">Pricing</Eyebrow>
     <h2 fd-animate="heading-anime" class="heading-h3 capitalize text-[#191d4a]">Start Free. Scale When You're Ready.</h2>
@@ -29,36 +28,41 @@ const plans = [
     </p>
   </Container>
 
-  <Container fd-parent class="mt-10 flex flex-col items-center gap-8 large:mt-16">
-    <div class="flex items-center gap-3 text-sm leading-[1.1429] font-medium">
-      <div class="toggle" role="group" aria-label="Billing period">
-        <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
-        <button type="button" data-period="yearly" aria-pressed="true">Yearly</button>
-      </div>
-      <span class="save">Save 20%</span>
+  <Container fd-parent class="mt-10 flex flex-col items-center gap-8 large:mt-14">
+    <div class="billing text-sm leading-[1.1429] font-medium">
+      <span class="monthly">Monthly</span>
+      <button type="button" class="switch" role="switch" aria-checked="true" aria-label="Yearly billing, save 20%"></button>
+      <span class="yearly">Yearly Save 20%</span>
     </div>
 
     <ul class="plans">
       {plans.map((plan) => (
-        <li class:list={['plan', { popular: plan.popular, custom: plan.custom }]}>
-          {plan.popular && <img class="glow" src="/images/pricing/glow.svg" alt="" loading="lazy" />}
+        <li class:list={['plan', { popular: plan.popular }]}>
+          {plan.popular && <img class="glow" src="/images/pricing/glow.svg" alt="" width="708" height="387" loading="lazy" />}
           <div class="flex flex-col gap-4">
-            <div class="flex items-center justify-between gap-3">
-              <h3 class="name">{plan.name}</h3>
-              {plan.popular && <span class="badge">MOST POPULAR</span>}
+            <div class="flex items-start justify-between gap-3 pt-1 pb-3">
+              <span class="mark" aria-hidden="true">
+                {plan.popular ? (
+                  <img class="growth" src="/images/pricing/growth.svg" alt="" width="50" height="50" />
+                ) : (
+                  <>
+                    <img class="heart" src="/images/pricing/heart.svg" alt="" />
+                    <img class="leaf l" src="/images/pricing/leafl.svg" alt="" />
+                    <img class="leaf r" src="/images/pricing/leafr.svg" alt="" />
+                  </>
+                )}
+              </span>
+              {plan.popular && <span class="badge">Most Popular</span>}
             </div>
-            <p class="text-5xl leading-none font-medium">
-              {plan.custom ? 'Custom' : (
-                <>
-                  <span class="price" data-monthly={plan.monthly} data-yearly={plan.yearly}>{plan.yearly}</span><span class="text-base font-normal text-muted">/Month</span>
-                </>
-              )}
+            <h3 class="name">{plan.name}</h3>
+            <p class="amount">
+              <span class="price" data-monthly={plan.monthly} data-yearly={plan.yearly}>{plan.yearly}</span><span class="per">/Month</span>
             </p>
             <p class="text-[0.9375rem] leading-[1.6] text-muted">For startups running their first sales motion.</p>
           </div>
 
-          <div class="mt-6 flex flex-col gap-4 border-t border-border pt-6">
-            <p class="font-medium">What’s Included:</p>
+          <div class="mt-6 flex flex-col gap-4 border-t border-[#ededed] pt-6">
+            <p class="font-medium text-[#191d4a]">What’s Included:</p>
             <ul class="flex flex-col gap-3">
               {plan.features.map((feature) => (
                 <li class="flex items-center gap-1.5 text-sm leading-[1.4286] text-muted">
@@ -76,9 +80,9 @@ const plans = [
       ))}
     </ul>
 
-    <p class="text-center text-muted">
+    <p class="max-w-[35.0625rem] text-center text-muted">
       Prices in USD. Usage beyond included credits is billed per token, per agent run and per indexed document.
-      <a href="#" class="api">See API pricing <img src="/images/pricing/arrow.svg" alt="" width="16" height="16" /></a>
+      <a href="#" class="api">See API pricing →</a>
     </p>
   </Container>
 </section>
@@ -86,40 +90,49 @@ const plans = [
 <script>
   const section = document.querySelector<HTMLElement>('.pricing');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const buttons = section?.querySelectorAll<HTMLButtonElement>('[data-period]') ?? [];
+  const toggle = section?.querySelector<HTMLButtonElement>('.switch');
 
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      const period = button.dataset.period as 'monthly' | 'yearly';
-      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
-      section!.querySelectorAll<HTMLElement>('.price').forEach((price) => {
-        price.textContent = price.dataset[period]!;
-        if (!still.matches) price.animate({ opacity: [0, 1], translate: ['0 0.5rem', '0 0'] }, { duration: 400, easing: 'ease-out' });
-      });
+  toggle?.addEventListener('click', () => {
+    const yearly = toggle.getAttribute('aria-checked') !== 'true';
+    toggle.setAttribute('aria-checked', String(yearly));
+    section!.querySelectorAll<HTMLElement>('.price').forEach((price) => {
+      price.textContent = price.dataset[yearly ? 'yearly' : 'monthly']!;
+      if (!still.matches) price.animate({ opacity: [0, 1], translate: ['0 0.5rem', '0 0'] }, { duration: 400, easing: 'ease-out' });
     });
   });
 </script>
 
 <style>
-.toggle { display: flex; padding: 0.125rem; border-radius: 100rem; background: #f6f6f6; }
-.toggle button { min-width: 5.25rem; padding: 0.375rem 0.75rem; border-radius: 100rem; color: var(--color-muted); cursor: pointer; transition: color 0.3s, background-color 0.3s, box-shadow 0.3s; }
-.toggle button[aria-pressed='true'] { background: #fff; color: var(--color-foreground); box-shadow: 0 0.25rem 0.125rem -0.25rem #0000001f; }
-.save { padding: 0.5rem 0.75rem; border-radius: 100rem; background: #65a3581a; color: #65a358; }
+/* faded lettering behind the card */
+.pattern { position: absolute; z-index: -1; max-width: none; pointer-events: none; }
+.pattern.left { left: -8.8125rem; top: 17.125rem; }
+.pattern.right { right: 0; bottom: 0.625rem; }
 
-.plans { display: grid; width: 100%; max-width: 75rem; overflow: hidden; border: 0.0625rem solid var(--color-border); border-radius: 0.75rem; box-shadow: 0 0 0.75rem #0000000a; }
-.plan { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; padding: 1.5rem; background: #fff; }
-.plan + .plan { border-top: 0.0625rem solid var(--color-border); }
-.popular { box-shadow: inset 0 0.125rem var(--color-foreground); }
-.custom { background: #fcfbfc; }
-.glow { position: absolute; z-index: -1; left: calc(50% - 11.5rem); top: calc(50% - 5rem); width: 44.25rem; max-width: none; rotate: -60deg; pointer-events: none; }
-.name { font-family: var(--font-body); font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; }
+.billing { display: flex; align-items: center; gap: 0.75rem; color: #242424; }
+.billing:has([aria-checked='true']) .monthly, .billing:has([aria-checked='false']) .yearly { color: #d6d6d6; }
+.switch { display: flex; width: 5rem; padding: 0.125rem; border-radius: 100rem; background: #ededed; cursor: pointer; }
+.switch::after { content: ''; width: 1.75rem; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0.25rem 0.125rem -0.25rem #0000001f; transition: translate 0.3s; }
+.switch[aria-checked='true']::after { translate: 2.75rem; }
+
+.plans { display: grid; gap: 0.75rem; width: 100%; max-width: 68.75rem; padding: 0.75rem; border: 0.0625rem solid #f5f5f5; border-radius: 1rem; background: #feffff; box-shadow: 0 0 1rem #00000014; }
+.plan { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; padding: 1.5rem; border-radius: 0.75rem; }
+.popular { border: 0.0625rem solid #ededed; background: #fff; box-shadow: 0 0 2rem #5050500a, inset 0 0.125rem 0.75rem #dcdcdc40; }
+.glow { position: absolute; z-index: -1; left: calc(50% - 11.5rem); top: calc(50% - 2rem); max-width: none; rotate: -60deg; pointer-events: none; }
+.mark { position: relative; display: grid; place-items: center; width: 3.75rem; aspect-ratio: 1; overflow: hidden; border-radius: 50%; background: #fff; box-shadow: inset 0 0.25rem 0.75rem #00000012, inset 0 0.125rem 0.75rem #dcdcdc40; }
+.heart { position: absolute; left: 30.54%; top: 15.63%; width: 38.92%; }
+.leaf { position: absolute; top: 54.83%; width: 26.7%; }
+.leaf.l { left: 22.73%; }
+.leaf.r { left: 50.57%; }
+.badge { padding: 0.375rem 1rem; border-radius: 100rem; background: #f4f4f4; font-size: 0.75rem; line-height: 1.1667; color: #191d4a; }
+.name { font-family: var(--font-body); font-size: 1.25rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; text-transform: none; color: #191d4a; }
+.amount { font-family: var(--font-heading); font-size: 3.25rem; line-height: 0.9231; color: #191d4a; }
+.per { font-size: 1rem; color: var(--color-muted); }
 .plan :global(.action) { display: flex; width: 100%; justify-content: center; }
-.custom :global(.action) { border: 0.0625rem solid transparent; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #38a5fe, #c0a6ff 50%, #ffcba8) border-box; box-shadow: none; }
-.api { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500; color: #9874f0; text-decoration: underline; text-underline-position: from-font; }
+.plan:not(.popular) :global(.action) { border: 0.0625rem solid #ededed; box-shadow: none; color: #191d4a; }
+.popular :global(.action) { background: #191d4a; }
+.api { font-weight: 500; color: #9874f0; text-decoration: underline; text-underline-position: from-font; }
 @media (min-width: 62rem) {
-  .plans { grid-template-columns: repeat(3, 1fr); }
-  .plan { min-height: 35.625rem; }
-  .plan + .plan { border-top: 0; border-left: 0.0625rem solid var(--color-border); }
+  .plans { grid-template-columns: 1fr 1fr; }
+  .plan { min-height: 38.375rem; }
 }
 </style>
