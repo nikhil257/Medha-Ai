@@ -1,79 +1,107 @@
 ---
+import { Image } from 'astro:assets';
 import Container from '../../ui/Container.astro';
 import Eyebrow from '../../ui/Eyebrow.astro';
+import goldman from '../../../assets/stories/goldman.png';
+import alkami from '../../../assets/stories/alkami.png';
 
-const stats = [
-  ['3x', 'Faster KYC reviews'],
-  ['42%', 'Fewer manual escalations'],
-  ['60', 'Agents in production'],
+const stories = [
+  {
+    brand: 'Goldman',
+    logo: 'goldman',
+    photo: goldman,
+    quote: '“Medha puts our knowledge to work. KYC reviews that took two days now take twenty minutes, with every step on record.”',
+    name: 'Van Verstappen',
+    role: 'Chief Executive Officer, Goldman',
+  },
+  {
+    brand: 'Alkami Technology',
+    logo: 'alkami',
+    photo: alkami,
+    crop: true,
+    quote: '“With Medha, we have complete visibility into every process. Our teams make faster decisions with confidence, knowing every action is traceable.”',
+    name: 'Max Hamilton',
+    role: 'Founder, Alkami Technology',
+  },
 ];
 ---
 
-<section class="stories bg-white py-14 large:py-[9.375rem]">
-  <Container fd-parent class="grid gap-12 large:grid-cols-[1fr_28.125rem] large:gap-20">
-    <div class="flex flex-col justify-between gap-10">
-      <div class="flex flex-col gap-6">
-        <div class="flex flex-col items-start gap-3">
-          <Eyebrow class="uppercase">Stories</Eyebrow>
-          <p class="flex gap-3 text-muted"><span>Case Study</span><span class="border-l border-[#d6d6d6] pl-3">Goldman, Bhopal India</span></p>
-        </div>
-        <blockquote class="quote">
-          “Medha Puts Our Knowledge To Work. KYC Reviews That Took Two Days Now Take Twenty Minutes, With Every Step On Record.”
-        </blockquote>
+<section class="stories overflow-hidden bg-white py-14 large:py-20">
+  <Container>
+    <div class="flex flex-wrap items-end justify-between gap-6" fd-parent>
+      <div class="flex flex-col items-start gap-4">
+        <Eyebrow class="bg-linear-to-r from-[#38a5fe] to-[#c1a6ff] bg-clip-text uppercase text-transparent">Testimonial</Eyebrow>
+        <h2 fd-animate="heading-anime" class="heading-h3 max-w-[36rem] capitalize text-[#191d4a]">Trusted by teams. Proven by results.</h2>
       </div>
-
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <div class="flex items-center gap-3">
-          <img class="avatar" src="/images/stories/avatar.png" alt="" width="48" height="48" loading="lazy" />
-          <div class="flex flex-col gap-1">
-            <p class="text-xl leading-[1.2] font-medium">Van Verstappen</p>
-            <p class="text-[0.9375rem] leading-[1.3333] text-muted">Chief Executive Officer, Medha AI</p>
-          </div>
-        </div>
-        <a href="#" class="more">Read The Story <img src="/images/pricing/arrow.svg" alt="" width="16" height="16" /></a>
+      <div class="flex gap-2">
+        <button type="button" class="arrow prev" aria-label="Previous story"><img src="/images/stories/arrow-left.svg" alt="" width="24" height="24" /></button>
+        <button type="button" class="arrow next" aria-label="Next story"><img src="/images/stories/arrow-right.svg" alt="" width="24" height="24" /></button>
       </div>
     </div>
 
-    <div class="flex flex-col gap-6">
-      <div class="card">
-        <img class="arches one" src="/images/stories/arches.svg" alt="" width="538" height="203" />
-        <img class="arches two" src="/images/stories/arches.svg" alt="" width="538" height="203" />
-        <p class="brands">
-          <span><img src="/images/stories/goldman.svg" alt="" />Goldman</span>
-          <span class="logo">X</span>
-          <span class="logo"><img src="/images/stories/medha.svg" alt="" />Medha AI</span>
-        </p>
+    <div class="mt-10 large:mt-16" fd-self>
+      <div class="swiper">
+        <ul class="swiper-wrapper">
+          {stories.map((story) => (
+            <li class="swiper-slide">
+              <figure class="card">
+                <Image class:list={['photo', { crop: story.crop }]} src={story.photo} alt="" />
+                <p class="brand"><img src={`/images/stories/${story.logo}.svg`} alt="" width="24" height="24" />{story.brand}</p>
+                <div class="flex flex-col gap-6">
+                  <blockquote class="quote">{story.quote}</blockquote>
+                  <figcaption class="flex flex-col gap-1">
+                    <span class="leading-[1.5] font-medium">{story.name}</span>
+                    <span class="text-xs leading-[1.1667] text-[#d6d6d6]">{story.role}</span>
+                  </figcaption>
+                </div>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </div>
-
-      <dl>
-        {stats.map(([value, label]) => (
-          <div class="stat">
-            <dt class="text-muted">{label}</dt>
-            <dd class="text-[2rem] leading-[1.5] font-medium"><span data-count>{value}</span></dd>
-          </div>
-        ))}
-      </dl>
     </div>
   </Container>
 </section>
 
+<script>
+  import Swiper from 'swiper';
+  import { A11y, Keyboard, Navigation } from 'swiper/modules';
+  import 'swiper/css';
+
+  const section = document.querySelector<HTMLElement>('.stories');
+  if (section) {
+    new Swiper(section.querySelector<HTMLElement>('.swiper')!, {
+      modules: [A11y, Keyboard, Navigation],
+      slidesPerView: 'auto',
+      spaceBetween: 20,
+      speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700,
+      keyboard: { enabled: true, onlyInViewport: true },
+      navigation: { prevEl: section.querySelector<HTMLElement>('.prev'), nextEl: section.querySelector<HTMLElement>('.next') },
+    });
+  }
+</script>
+
 <style>
-.quote { font-size: clamp(1.625rem, 0.9rem + 2.1vw, 2.5rem); line-height: 1.3; }
-.avatar { width: 3rem; aspect-ratio: 1; object-fit: cover; border: 0.075rem solid #fff; border-radius: 50%; box-shadow: 0 0.15rem 0.3rem #8282821f; }
-.more { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500; color: #9874f0; }
-.more img { transition: translate 0.3s; }
-.more:hover img { translate: 0.25rem 0; }
+.arrow { display: grid; place-items: center; padding: 0.625rem; border: 0.0625rem solid transparent; border-radius: 50%; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(160deg, #38a5fe, #c1a6ff 55%, #fecca9) border-box; box-shadow: 0 0.125rem 0.25rem #8282821f; cursor: pointer; transition: opacity 0.3s; }
+.arrow:disabled { background: #fff; border-color: #ededed; box-shadow: none; opacity: 0.8; cursor: default; }
 
-/* --u is one Figma pixel of the 450 x 250 artwork */
-.card { container-type: inline-size; position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 450 / 250; border-radius: 0.75rem; background: radial-gradient(147% 55.8% at 50% 55.8%, #fff, #f5dfff 20%, #c7aaf8 60%, #9874f0); }
-.arches { position: absolute; left: -9.11%; width: 119.6%; max-width: none; }
-.arches.one { top: 29.6%; }
-.arches.two { top: 61.6%; }
-.brands { --u: calc(100cqw / 450); position: relative; display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 16); border: 0.0625rem solid #ffffff80; border-radius: calc(var(--u) * 12); background: linear-gradient(160deg, #38a5fecc, #95a2efcc 25%, #c1a6ffcc 50%, #fecca9cc 90%); box-shadow: 0 0.25rem 0.5rem #82828233; backdrop-filter: blur(0.3125rem); font-size: calc(var(--u) * 21.5); font-weight: 500; line-height: 1.15; color: #fff; white-space: nowrap; }
-.brands span { display: flex; align-items: center; gap: calc(var(--u) * 6); }
-.brands img { width: calc(var(--u) * 25); }
-.brands .logo { font-family: var(--font-logo); font-weight: 400; }
+/* slides run past the container to the screen edge */
+.swiper { overflow: visible; }
+.swiper-slide { width: min(50rem, 92%); height: auto; }
+.card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 2rem; overflow: hidden; height: 100%; min-height: 28.125rem; padding: 1.5rem; border-radius: 0.5rem; color: #fff; }
+.card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(#0000, #00000080); }
+.card :global(.photo) { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; }
+.card :global(.photo.crop) { scale: 1.104; transform-origin: right top; }
+.brand { display: flex; align-items: center; gap: 0.375rem; font-size: 1.3125rem; font-weight: 500; line-height: 1.15; }
+.quote { max-width: 37rem; font-size: 1.25rem; line-height: 1.4; letter-spacing: -0.03125rem; text-transform: capitalize; }
 
-.stat { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.5rem; }
-.stat + .stat { border-top: 0.03125rem solid var(--color-border); }
+/* white fade on the right while there is more to see */
+.stories .swiper::after { content: ''; position: absolute; top: 0; bottom: 0; left: calc(50% + 50vw - 7.125rem); z-index: 1; width: 7.125rem; background: linear-gradient(90deg, #fff0, #fff); pointer-events: none; transition: opacity 0.3s; }
+.stories:has(.next:disabled) .swiper::after { opacity: 0; }
+
+@media (max-width: 47.99rem) {
+  .card::after { background: linear-gradient(#0000001a, #000000bf 55%, #000000d9); }
+  .quote { font-size: 1.0625rem; }
+  .stories .swiper::after { display: none; }
+}
 </style>
